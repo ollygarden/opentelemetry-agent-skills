@@ -97,6 +97,8 @@ echo '//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}' >> .npmrc
 GITHUB_TOKEN=$(gh auth token) npm install @ollygarden/opentelemetry-agent-skills
 ```
 
+Every merge to `main` that changes the skills also publishes a prerelease such as `1.1.1-main.42` under the dist-tag `next`; install `@ollygarden/opentelemetry-agent-skills@next` to follow `main`.
+
 `npm view @ollygarden/opentelemetry-agent-skills@<version> gitHead` shows the source commit.
 
 ## Repository Structure

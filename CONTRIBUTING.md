@@ -166,6 +166,8 @@ two weeks.
 
 A release is a `vX.Y.Z` tag on `main` with a GitHub release, and the npm package `@ollygarden/opentelemetry-agent-skills@X.Y.Z` on GitHub Packages. Marketplaces read the version from the manifests at the tagged commit and npm publishes `package.json`'s, so these fields must match the tag: `version` in `plugin.json`, `.claude-plugin/plugin.json`, and `package.json`, and `metadata.version` in `.claude-plugin/marketplace.json`. Only the Prepare Release workflow changes them, and `./bin/manifest-version.py check` fails when they disagree.
 
+Between releases, every merge to `main` that changes `skills/` or `package.json` publishes a prerelease of the next patch, such as `1.1.1-main.42` after `v1.1.0`, under the npm dist-tag `next`. Releases publish under `latest`. Consumers that want every merge, such as Berry, install `@next`.
+
 Versions follow semver:
 
 - **patch** — reconciled SDK and Collector versions, fixes, or changes to a skill's references
