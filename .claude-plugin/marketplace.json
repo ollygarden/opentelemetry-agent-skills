@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Reusable OpenTelemetry agent skills (language-agnostic and per-language)",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {

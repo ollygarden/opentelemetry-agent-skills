@@ -1,6 +1,6 @@
 {
   "name": "@ollygarden/opentelemetry-agent-skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "OllyGarden Agent Skills for OpenTelemetry",
   "license": "Apache-2.0",
   "repository": "github:ollygarden/opentelemetry-agent-skills",
