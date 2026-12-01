@@ -41,11 +41,15 @@ jobs:
           registry-url: https://npm.pkg.github.com
           scope: "@ollygarden"
 
-      # One version per publishing run; gitHead maps it back to the commit.
+      # A prerelease of the next patch, so it sorts after the last release and before the next one.
+      # gitHead maps it back to the commit.
       - name: Set Version
-        run: npm pkg set version="1.0.${GITHUB_RUN_NUMBER}" gitHead="${GITHUB_SHA}"
+        run: |
+          IFS=. read -r major minor patch < <(jq -r .version package.json)
+          npm pkg set version="${major}.${minor}.$((patch + 1))-main.${GITHUB_RUN_NUMBER}" gitHead="${GITHUB_SHA}"
 
+      # Releases own `latest`; per-merge builds go to `next`.
       - name: Publish
-        run: npm publish
+        run: npm publish --tag next
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

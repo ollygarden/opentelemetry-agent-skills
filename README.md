@@ -89,13 +89,15 @@ See the [skills CLI documentation](https://github.com/vercel-labs/skills#support
 
 ### npm
 
-Each merge to `main` that changes `skills/` publishes `@ollygarden/opentelemetry-agent-skills@1.0.<run>` to GitHub Packages, without `evals/`. Installing needs a token with `read:packages`:
+Each release `vX.Y.Z` publishes `@ollygarden/opentelemetry-agent-skills@X.Y.Z` to GitHub Packages, without `evals/`. Installing needs a token with `read:packages`:
 
 ```bash
 echo '@ollygarden:registry=https://npm.pkg.github.com' >> .npmrc
 echo '//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}' >> .npmrc
 GITHUB_TOKEN=$(gh auth token) npm install @ollygarden/opentelemetry-agent-skills
 ```
+
+Every merge to `main` that changes the skills also publishes a prerelease such as `1.1.1-main.42` under the dist-tag `next`; install `@ollygarden/opentelemetry-agent-skills@next` to follow `main`.
 
 `npm view @ollygarden/opentelemetry-agent-skills@<version> gitHead` shows the source commit.
 
@@ -158,6 +160,7 @@ skills/
 bin/                     # the gates CI runs, runnable locally
   validate-skill.sh      # Agent Skills spec conformance + house rules
   check-skill-inventory.py
+  manifest-version.py    # checks and bumps the release version fields
   skills-ref.requirement # pinned validator revision; the single source
 docs/
   preferred-workflow.md  # how a change moves through this repository
