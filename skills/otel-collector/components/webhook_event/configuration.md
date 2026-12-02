@@ -1,0 +1,75 @@
+# `webhook_event` receiver: configuration
+
+Facts trace to contrib **v0.166.0** [`receiver/webhookeventreceiver`](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/receiver/webhookeventreceiver) and core **v0.166.0** [`config/confighttp`](https://github.com/open-telemetry/opentelemetry-collector/tree/v0.166.0/config/confighttp). Version notes come from the [contrib v0.166.0 changelog](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/CHANGELOG.md). "Observed" marks behavior seen on `otel/opentelemetry-collector-contrib:0.166.0`. Values hold for the named releases; check the current release before relying on them.
+
+## Typical config
+
+```yaml
+receivers:
+  webhook_event:
+    endpoint: 0.0.0.0:8088
+    hmac_signature:
+      secret: ${env:WEBHOOK_SECRET}
+      header: X-Hub-Signature-256
+      prefix: "sha256="
+```
+
+## Keys
+
+| Key | Type | Default | Notes |
+|-----|------|---------|-------|
+| `endpoint` | string | — | Required. |
+| `path` | string | `/events` | `POST` only. Must start with `/`. |
+| `health_path` | string | `/health_check` | `GET` only. Must start with `/`. |
+| `read_timeout` | duration | `500ms` | Maximum `10s`. The default limits headers only; a set value also limits the whole request (observed with `2s`). |
+| `write_timeout` | duration | `500ms` | Maximum `10s`. See [lost responses](quirks.md#no-response-after-write_timeout). |
+| `max_request_body_size` | int (bytes) | `102400` (100 KiB) | `0` means 20 MiB (observed). Larger bodies get 400. |
+| `required_header.key`, `.value` | string | — | Set both or neither. The value is compared in constant time and redacted in printed config since v0.166.0. |
+| `hmac_signature.secret`, `.header`, `.prefix` | string | — | Set all three or none. HMAC-SHA256, hex digest. Since v0.157.0. |
+| `header_attribute_regex` | string (RE2) | — | Matches canonical header names. It can match the `required_header` key ([quirks](quirks.md#secrets-in-telemetry)). |
+| `split_logs_at_newline` | bool | `false` | One record per line. Cannot be set with the next key. |
+| `split_logs_at_json_boundary` | bool | `false` | One record per top-level JSON value. |
+| `convert_headers_to_attributes` | bool | `false` | Accepted, but has no effect (observed). Use `header_attribute_regex`. |
+
+### Inherited HTTP keys
+
+`tls`, `auth`, `cors`, `compression_algorithms`, `keepalive` and the other [`confighttp` server keys](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.166.0/config/confighttp/README.md#server-configuration) sit beside the keys above. Differences in this receiver:
+
+- `read_header_timeout` has no effect: the receiver replaces it with `read_timeout`.
+- `compression_algorithms` must contain `""` to accept uncompressed bodies (observed).
+
+## Authentication
+
+| Method | Checks | Covers `health_path` |
+|--------|--------|----------------------|
+| none (default) | nothing | no |
+| `required_header` | one exact header value | no (observed) |
+| `hmac_signature` | the body, after decompression | no (observed) |
+| `auth` | an authenticator extension | yes (observed) |
+
+With `required_header` and `hmac_signature` together, a request must pass both (observed).
+
+## Emitted log record
+
+| Part | Content |
+|------|---------|
+| Body | The request body, or one split part, as a string. |
+| Timestamp | Observed timestamp only. No severity and no trace context. |
+| Resource attributes | Query parameters: first value only, empty values skipped. |
+| Log attributes | `header.<Canonical-Name>` string arrays, only with `header_attribute_regex`. |
+| Scope name | `otlp/webhook_event` |
+| Scope attributes | `source` = the configured ID, `receiver` = `webhook_event`. |
+
+Split rules and data loss: [quirks.md](quirks.md#split-traps).
+
+## Responses
+
+| Status | Cause |
+|--------|-------|
+| 200 | The pipeline accepted the records. The body is empty. |
+| 307 | The path differs by a trailing slash, letter case or a double slash. |
+| 400 | Empty body, body too large, failed read, or an unsupported `Content-Encoding`. |
+| 401 | Failed `required_header`, `hmac_signature` or `auth`. |
+| 404, 405 | Unknown path; wrong method. |
+| 415 | `Content-Encoding: identity` (observed). |
+| 500 | The pipeline returned an error. The response body holds the error text. |
