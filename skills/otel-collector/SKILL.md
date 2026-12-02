@@ -57,6 +57,7 @@ The v0.164.0 notes in component pages (`PermissiveLabelSanitization` and `filelo
 | `clickhouse` | `components/clickhouse/README.md` | exporter | traces, logs, metrics, profiles | Beta (traces/logs), Alpha (metrics), Development (profiles) | Inserts telemetry into ClickHouse tables over the native or HTTP protocol. `create_schema` (default `true`) runs DDL at start, and a DDL failure stops the Collector. No error is permanent, so failed inserts retry until `max_elapsed_time`. |
 | `awss3` (exporter) | `components/aws_s3_exporter/README.md` | exporter | traces, metrics, logs | Alpha | Writes each export request as one S3 object (OTLP JSON or Protobuf, logs-only formats, or an encoding extension) under an upload-time partition key; bucket and prefix can come from a resource attribute. |
 | `aws_s3` (receiver) | `components/aws_s3/README.md` | receiver | traces, metrics, logs | Alpha | Reads S3 objects into a pipeline, either as a one-shot time-range replay of `awss3` exporter partitions or driven by SQS `ObjectCreated` notifications. Renamed from `awss3` in v0.162.0; alias preserved. |
+| `webhook_event` (receiver) | `components/webhook_event/README.md` | receiver | logs | Beta | Turns each HTTP `POST` into a log record with the unparsed body as a string. Authentication is off by default, and a 401 shows in neither the default logs nor the refused-records metric. Past `write_timeout` (default 500ms) the sender gets no response, even when the record was accepted. Renamed from `webhookevent` in v0.154.0; alias preserved. |
 
 ## Collector-wide conventions
 
