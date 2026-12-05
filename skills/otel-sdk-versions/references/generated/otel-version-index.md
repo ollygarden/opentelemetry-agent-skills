@@ -1,6 +1,6 @@
 # OpenTelemetry Version Index
 
-Versions last changed: 2026-12-04 (UTC). Each version below was the latest release on that date; newer releases may exist.
+Versions last changed: 2026-12-05 (UTC). Each version below was the latest release on that date; newer releases may exist.
 
 ## SDKs
 
@@ -14,7 +14,7 @@ Versions last changed: 2026-12-04 (UTC). Each version below was the latest relea
 | JavaScript | `@opentelemetry/sdk-node` | `0.302.0` | [npm](https://www.npmjs.com/package/@opentelemetry/sdk-node) | [Docs](https://raw.githubusercontent.com/open-telemetry/opentelemetry.io/refs/heads/main/content/en/docs/languages/js/instrumentation.md) | [Examples](https://github.com/open-telemetry/opentelemetry-js/tree/main/examples) |
 | Kotlin | `open-telemetry/opentelemetry-kotlin` | `0.11.0` | [GitHub releases](https://github.com/open-telemetry/opentelemetry-kotlin/releases) | [Docs](https://raw.githubusercontent.com/open-telemetry/opentelemetry-kotlin/refs/heads/main/README.md) | [Examples](https://github.com/open-telemetry/opentelemetry-kotlin/tree/main/examples) |
 | PHP | `open-telemetry/sdk` | `1.19.0` | [Packagist](https://packagist.org/packages/open-telemetry/sdk) | [Docs](https://raw.githubusercontent.com/open-telemetry/opentelemetry.io/refs/heads/main/content/en/docs/languages/php/instrumentation.md) | [Examples](https://github.com/open-telemetry/opentelemetry-php/tree/main/examples) |
-| Python | `opentelemetry-sdk` | `1.45.3` | [PyPI](https://pypi.org/project/opentelemetry-sdk/) | [Docs](https://raw.githubusercontent.com/open-telemetry/opentelemetry.io/refs/heads/main/content/en/docs/languages/python/instrumentation.md) | - |
+| Python | `opentelemetry-sdk` | `1.46.1` | [PyPI](https://pypi.org/project/opentelemetry-sdk/) | [Docs](https://raw.githubusercontent.com/open-telemetry/opentelemetry.io/refs/heads/main/content/en/docs/languages/python/instrumentation.md) | - |
 | Ruby | `opentelemetry-sdk` | `1.13.1` | [RubyGems](https://rubygems.org/gems/opentelemetry-sdk) | [Docs](https://raw.githubusercontent.com/open-telemetry/opentelemetry.io/refs/heads/main/content/en/docs/languages/ruby/instrumentation.md) | [Examples](https://github.com/open-telemetry/opentelemetry-ruby/tree/main/examples) |
 | Rust | `opentelemetry_sdk` | `0.33.1` | [crates.io](https://crates.io/crates/opentelemetry_sdk) | [Docs](https://raw.githubusercontent.com/open-telemetry/opentelemetry.io/refs/heads/main/content/en/docs/languages/rust/getting-started.md) | [Examples](https://github.com/open-telemetry/opentelemetry-rust/tree/main/examples) |
 | Swift | `open-telemetry/opentelemetry-swift` | `2.6.0` | [GitHub releases](https://github.com/open-telemetry/opentelemetry-swift/releases) | [Docs](https://raw.githubusercontent.com/open-telemetry/opentelemetry.io/refs/heads/main/content/en/docs/languages/swift/instrumentation.md) | [Examples](https://github.com/open-telemetry/opentelemetry-swift/tree/main/Examples) |
@@ -27,7 +27,7 @@ Versions last changed: 2026-12-04 (UTC). Each version below was the latest relea
 | Collector contrib | `1.5.0` / `0.166.0` | [Notes](https://github.com/open-telemetry/opentelemetry-collector-contrib/releases/tag/v0.166.0) | Stable `1.x` modules / other `0.x` modules |
 | Collector distributions | `0.166.0` | [Notes](https://github.com/open-telemetry/opentelemetry-collector-releases/releases/tag/v0.166.0) | Binaries and images (`otelcol`, `otelcol-contrib`, `otelcol-k8s`, ...); can trail core |
 | Collector builder (OCB) | `0.166.0` | [Notes](https://github.com/open-telemetry/opentelemetry-collector-releases/releases/tag/cmd/builder/v0.166.0) | `ocb` binary; can trail core |
-| Collector Helm chart | `0.184.1` | [Notes](https://github.com/open-telemetry/opentelemetry-helm-charts/releases/tag/opentelemetry-collector-0.184.1) | `opentelemetry-collector` chart; chart version is independent of the Collector |
+| Collector Helm chart | `0.184.3` | [Notes](https://github.com/open-telemetry/opentelemetry-helm-charts/releases/tag/opentelemetry-collector-0.184.3) | `opentelemetry-collector` chart; chart version is independent of the Collector |
 | Operator | `0.165.0` | [Notes](https://github.com/open-telemetry/opentelemetry-operator/releases/tag/v0.165.0) | Kubernetes Operator; minor version tracks the Collector, patch is the Operator's own |
 | Java agent | `2.34.0` | [Notes](https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/tag/v2.34.0) | `opentelemetry-javaagent` 2.x; embeds its own SDK version |
 | Configuration schema | `1.2.0` | [Notes](https://github.com/open-telemetry/opentelemetry-configuration/releases/tag/v1.2.0) | Declarative config schema; SDK parsers may target older releases |
