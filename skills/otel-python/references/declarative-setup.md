@@ -222,8 +222,8 @@ the remaining entries.
   reader limits with a warning. For SDK semantics see
   [performance.md](performance.md#cardinality-limits).
 
-- **`LoggingHandler` import.** The deprecated
-  `opentelemetry.sdk._logs.LoggingHandler` (deprecated in 1.40.0/0.61b0) should be
+- **`LoggingHandler` import.** `opentelemetry.sdk._logs.LoggingHandler`
+  (deprecated in 1.40.0, removed in 1.46.0) must be
   replaced with `opentelemetry.instrumentation.logging.handler.LoggingHandler`
   (from `opentelemetry-instrumentation-logging`).
 
