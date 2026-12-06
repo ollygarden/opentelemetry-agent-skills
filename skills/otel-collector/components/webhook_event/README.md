@@ -26,7 +26,7 @@ Use when:
 
 Avoid when:
 - The source speaks OTLP — use the [`otlp`](../otlp/README.md) receiver.
-- You want traces from GitHub Actions or GitLab CI/CD — use [`github`](../github/README.md) or [`gitlab`](../gitlab/README.md).
+- You want traces from GitHub Actions or GitLab CI/CD —  use [`github`](../../../otel-cicd/references/github-receiver.md) or [`gitlab`](../../../otel-cicd/references/gitlab-receiver.md) (`otel-cicd` skill).
 - The sender signs anything other than the body with hex HMAC-SHA256 — `hmac_signature` cannot check it.
 
 ## Related components
