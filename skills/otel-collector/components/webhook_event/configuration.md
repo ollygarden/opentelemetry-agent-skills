@@ -29,7 +29,7 @@ receivers:
 | `header_attribute_regex` | string (RE2) | — | Matches canonical header names. It can match the `required_header` key ([quirks](quirks.md#secrets-in-telemetry)). |
 | `split_logs_at_newline` | bool | `false` | One record per line. Cannot be set with the next key. |
 | `split_logs_at_json_boundary` | bool | `false` | One record per top-level JSON value. |
-| `convert_headers_to_attributes` | bool | `false` | Accepted, but has no effect (observed). Use `header_attribute_regex`. |
+| `convert_headers_to_attributes` | bool | `false` | The upstream README says that it adds all request headers as attributes, but the receiver only [declares the key](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/webhookeventreceiver/config.go#L46) and no code reads it, so it adds none (observed). Use `header_attribute_regex` instead to add the headers that match it as attributes. It does not skip the `required_header` key, so use it with exact header names, because `.*` stores the `required_header` value ([quirks](quirks.md#secrets-in-telemetry)). |
 
 ### Inherited HTTP keys
 
