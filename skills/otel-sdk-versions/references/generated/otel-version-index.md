@@ -1,6 +1,6 @@
 # OpenTelemetry Version Index
 
-Versions last changed: 2026-12-09 (UTC). Each version below was the latest release on that date; newer releases may exist.
+Versions last changed: 2026-12-10 (UTC). Each version below was the latest release on that date; newer releases may exist.
 
 ## SDKs
 
@@ -23,8 +23,8 @@ Versions last changed: 2026-12-09 (UTC). Each version below was the latest relea
 
 | Component | Latest | Release | Notes |
 |---|---|---|---|
-| Collector core | `1.72.0` / `0.166.0` | [Notes](https://github.com/open-telemetry/opentelemetry-collector/releases/tag/v0.166.0) | Stable `1.x` modules / other `0.x` modules |
-| Collector contrib | `1.5.0` / `0.166.0` | [Notes](https://github.com/open-telemetry/opentelemetry-collector-contrib/releases/tag/v0.166.0) | Stable `1.x` modules / other `0.x` modules |
+| Collector core | `1.73.0` / `0.167.0` | [Notes](https://github.com/open-telemetry/opentelemetry-collector/releases/tag/v0.167.0) | Stable `1.x` modules / other `0.x` modules |
+| Collector contrib | `1.6.0` / `0.167.0` | [Notes](https://github.com/open-telemetry/opentelemetry-collector-contrib/releases/tag/v0.167.0) | Stable `1.x` modules / other `0.x` modules |
 | Collector distributions | `0.166.0` | [Notes](https://github.com/open-telemetry/opentelemetry-collector-releases/releases/tag/v0.166.0) | Binaries and images (`otelcol`, `otelcol-contrib`, `otelcol-k8s`, ...); can trail core |
 | Collector builder (OCB) | `0.166.0` | [Notes](https://github.com/open-telemetry/opentelemetry-collector-releases/releases/tag/cmd/builder/v0.166.0) | `ocb` binary; can trail core |
 | Collector Helm chart | `0.184.3` | [Notes](https://github.com/open-telemetry/opentelemetry-helm-charts/releases/tag/opentelemetry-collector-0.184.3) | `opentelemetry-collector` chart; chart version is independent of the Collector |
