@@ -236,8 +236,8 @@ propagator.Inject(ctx, propagation.HeaderCarrier(w.Header()))
 ## Logs API
 
 Since core v1.47.0, `otel/log` and `otel/sdk/log` are **stable** and share the
-v1.x line with traces and metrics. The OTLP/stdout log exporters and the `logtest` helpers
-remain on a separate v0.x line (see the module-versioning table in SKILL.md). The Logs API
+v1.x line with traces and metrics. The OTLP log exporters and the `logtest` helpers
+remain on a separate v0.x line (see the module-versioning table in SKILL.md); `stdoutlog` is stable on v1.x since v1.48.0 ([versions.yaml@v1.48.0](https://github.com/open-telemetry/opentelemetry-go/blob/v1.48.0/versions.yaml)). The Logs API
 primarily provides a bridge for existing logging libraries.
 
 `go.opentelemetry.io/otel/log/global` is deprecated since v1.47.0; use `otel.Logger`,

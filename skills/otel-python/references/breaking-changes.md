@@ -53,15 +53,14 @@ In the CHANGELOG output, search for:
 - `Renamed` — import path or class name changed.
 
 **Example deprecation an audit would catch:** The SDK's `opentelemetry.sdk._logs.LoggingHandler`
-is deprecated; the class emits a `DeprecationWarning` at construction reading "`LoggingHandler` in
+was deprecated in 1.40.0 and removed in 1.46.0; before removal the class emitted a `DeprecationWarning` at construction reading "`LoggingHandler` in
 `opentelemetry-sdk` is deprecated. Use the handler from `opentelemetry-instrumentation-logging`
 instead." The replacement is the `LoggingHandler` class from the contrib
 `opentelemetry-instrumentation-logging` package, imported as a drop-in replacement:
 ```python
 from opentelemetry.instrumentation.logging.handler import LoggingHandler
 ```
-Code using the old SDK handler keeps working until removal, but the deprecation entry marks the
-migration window. Add the contrib package to `requirements.txt`. See `references/api.md` for wiring
+On 1.46.0+ the old import fails ([CHANGELOG@v1.46.1](https://github.com/open-telemetry/opentelemetry-python/blob/v1.46.1/CHANGELOG.md)). Add the contrib package to `requirements.txt`. See `references/api.md` for wiring
 details. (Note: `LoggingInstrumentor` can install the contrib handler during instrumentation and can
 also inject trace context into text logs; check the current `opentelemetry-instrumentation-logging`
 behavior before treating it as only a formatting helper.)

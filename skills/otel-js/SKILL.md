@@ -12,7 +12,7 @@ Load a reference below based on the task; each reference is self-contained.
 
 | File | Use when |
 |---|---|
-| [`references/declarative-setup.md`](references/declarative-setup.md) | Configuring the SDK via declarative YAML: `OTEL_CONFIG_FILE`, `@opentelemetry/configuration`, `@opentelemetry/sdk-node`, ESM/CJS import order, 2.x and 3.x migration notes. |
+| [`references/declarative-setup.md`](references/declarative-setup.md) | Configuring the SDK via declarative YAML: `OTEL_CONFIG_FILE`, `@opentelemetry/sdk-config`, `@opentelemetry/sdk-node`, ESM/CJS import order, 2.x and 3.x migration notes. |
 
 ## Sources of Truth
 
@@ -21,7 +21,7 @@ For Node.js-specific facts:
 
 | Fact | Fetch |
 |---|---|
-| Latest `@opentelemetry/configuration` | `npm view @opentelemetry/configuration version` |
+| Latest `@opentelemetry/sdk-config` (named `@opentelemetry/configuration` through 0.301.x) | `npm view @opentelemetry/sdk-config version` |
 | Latest `@opentelemetry/sdk-node` | `npm view @opentelemetry/sdk-node version` |
 | Latest `@opentelemetry/auto-instrumentations-node` | `npm view @opentelemetry/auto-instrumentations-node version` |
 | 2.x → 3.x migration (removed packages, Node.js floor) | `WebFetch https://raw.githubusercontent.com/open-telemetry/opentelemetry-js/v3.1.1/doc/3.x/migration-guide.md` |

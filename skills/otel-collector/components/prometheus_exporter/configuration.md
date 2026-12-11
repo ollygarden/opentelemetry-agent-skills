@@ -64,7 +64,7 @@ An empty `endpoint` is not caught by `Config.Validate()`; `endpoint` has no defa
 | Gate | Stage | Since | Effect |
 |------|-------|-------|--------|
 | `exporter.prometheusexporter.DisableAddMetricSuffixes` | `stable` (since v0.166.0) | v0.132.0 | Always on: the deprecated `add_metric_suffixes` is ignored and `translation_strategy` is always used. Disabling it fails startup. (Spec PR 4533.) |
-| `exporter.prometheus.DisableResourceToTelemetryConversion` | `beta` (since v0.166.0; on by default) | v0.160.0 | Rejects deprecated `resource_to_telemetry_conversion`; use `resource_constant_labels`. |
+| `exporter.prometheus.DisableResourceToTelemetryConversion` | `beta` (since v0.166.0; on by default) | v0.160.0 | Rejects a nonempty deprecated `resource_to_telemetry_conversion` block; use `resource_constant_labels`. |
 | `pkg.translator.prometheus.PermissiveLabelSanitization` | `stable` (since v0.164.0; beta v0.162.0–v0.163.0) | v0.55.0 | Shared with `prometheus_remote_write`. Always on: labels with a leading underscore (`_foo`) are kept instead of being rewritten to `key_foo`. Disabling it fails startup. |
 | `pkg.prometheus.KeepIdentifyingResourceAttributes` | `alpha` | v0.165.0 | Shared with `prometheus_remote_write`. Also keeps `service.name`, `service.namespace`, and `service.instance.id` as `target_info` labels; they still populate `job` and `instance`. |
 | `pkg.translator.prometheus.CorrectUCUMUnits` | `alpha` | v0.165.0 | Shared with `prometheus_remote_write`. Uses spec-compliant UCUM time and byte unit mappings for unit suffixes. |

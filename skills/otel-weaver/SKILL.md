@@ -31,7 +31,7 @@ These three replace a hand-rolled `const.go` (or equivalent): const blocks becom
 
 - Install Weaver via one of the methods documented at <https://github.com/open-telemetry/weaver#install> (release binary, `otel/weaver:vX.Y.Z` Docker image, or the `setup-weaver` GitHub Action). Never `brew install weaver` — that resolves to an unrelated Scribd tool.
 - Reference upstream semconv attributes by `ref` rather than redeclaring them. Boundary domains (`http`, `db`, `messaging`, `rpc`, `network`, `gen-ai`, ...) belong in upstream OTel semconv, not in a local registry. Use the language SDK's semconv package for those at runtime.
-- Every attribute and signal definition needs `stability`; include it on enum members too — `weaver registry check` does not catch a missing one (see [registry-authoring.md](references/registry-authoring.md)).
+- Every attribute and signal definition needs `stability`; include it on enum members too: Weaver `v0.29.0` rejects a `definition/2` enum member without `stability`, while `v0.28.0` accepts it silently ([CHANGELOG@v0.29.0](https://github.com/open-telemetry/weaver/blob/v0.29.0/CHANGELOG.md); see [registry-authoring.md](references/registry-authoring.md)).
 - In v2, an attribute reference may refine fields such as `brief`, `note`, `examples`, and `annotations`, but not `stability` or `deprecated`; those always come from the attribute definition.
 - Use a domain prefix (e.g. `ecommerce.`, `acme.`) for org-local attributes, metrics, and spans.
 - Run the language formatter (`gofmt -w`, `prettier`, `ruff format`, ...) on generated output. Jinja whitespace produces multiple blank lines; without formatting, the diff check in CI will fail spuriously.

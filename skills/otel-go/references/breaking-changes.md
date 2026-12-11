@@ -20,7 +20,7 @@ the SDK migration.
 - Root `otelconf` v0.23.0+ (contrib v1.43.0+) does not support `OTEL_EXPERIMENTAL_CONFIG_FILE`. Use `OTEL_CONFIG_FILE` and unset the old variable: `NewSDK` errors whenever it is set, even when empty ([`config.go` at otelconf/v0.27.0](https://github.com/open-telemetry/opentelemetry-go-contrib/blob/otelconf/v0.27.0/otelconf/config.go)).
 - `go.opentelemetry.io/contrib/instrumentation/github.com/labstack/echo/otelecho` was deprecated in v0.71.0 (contrib v1.46.0) and removed in v0.72.0 (contrib v1.47.0). Use `github.com/labstack/echo-opentelemetry`.
 - `go.opentelemetry.io/otel/log/global` is deprecated (core v1.47.0). Use `otel.Logger`, `otel.GetLoggerProvider`, and `otel.SetLoggerProvider` from `go.opentelemetry.io/otel`.
-- Deprecated as unsupported in contrib v1.47.0, with no contrib replacement: `instrumentation/github.com/aws/aws-sdk-go-v2/otelaws` (v0.72.0), `propagators/aws`, and `samplers/probability/consistent`.
+- Deprecated as unsupported in contrib v1.47.0, with no contrib replacement: `instrumentation/github.com/aws/aws-sdk-go-v2/otelaws` (v0.72.0), `propagators/aws`, and `samplers/probability/consistent`. otelaws v0.73.0 (contrib v1.48.0) removes its deprecation notice ([CHANGELOG@v1.48.0](https://github.com/open-telemetry/opentelemetry-go-contrib/blob/v1.48.0/CHANGELOG.md)).
 - otelhttp v0.72.0 deprecates `ReadBytesKey`, `ReadErrorKey`, `WroteBytesKey`, and `WriteErrorKey`; `WithMessageEvents` stops emitting `http.read_bytes` / `http.wrote_bytes`. Total body sizes remain on the server span as `http.request.body.size` / `http.response.body.size`.
 
 ## Removed APIs (instrumentation v0.65.0; contrib v1.40.0 release)
@@ -43,7 +43,7 @@ RPC attribute changes:
 
 ## Metric SDK cardinality limit (core v1.44.0)
 
-- `sdk/metric` now enforces a **default cardinality limit of 2000** series per instrument. Series past the limit are dropped into an overflow series (`otel.metric.overflow=true`). Breaking change from the previous unlimited default. Restore unlimited with `sdkmetric.WithCardinalityLimit(0)`; the `OTEL_GO_X_CARDINALITY_LIMIT` env var is deprecated. Per-instrument-kind limits: `sdkmetric.WithCardinalityLimitSelector` (v1.43.0).
+- `sdk/metric` now enforces a **default cardinality limit of 2000** series per instrument. Series past the limit are dropped into an overflow series (`otel.metric.overflow=true`). Breaking change from the previous unlimited default. Restore unlimited with `sdkmetric.WithCardinalityLimit(0)`; `sdk/metric` v1.48.0 no longer reads the `OTEL_GO_X_CARDINALITY_LIMIT` env var ([CHANGELOG@v1.48.0](https://github.com/open-telemetry/opentelemetry-go/blob/v1.48.0/CHANGELOG.md)). Per-instrument-kind limits: `sdkmetric.WithCardinalityLimitSelector` (v1.43.0).
 
 ## OTLP exporter request-size cap (core v1.44.0)
 
@@ -90,7 +90,7 @@ In otelhttp v0.70.0 (contrib v1.45.0), client spans and request metrics derive `
 
 - otelgrpc removed the deprecated `WithSpanOptions` option in v0.69.0.
 - `otelconf`: experimental config types moved from `otelconf` to the `otelconf/x` subpackage in v0.23.0. In v0.23.0, the `host` resource detector stops setting `host.id`.
-- otelgrpc added `OTEL_SEMCONV_STABILITY_OPT_IN` (values `rpc` default, `rpc/dup`, `rpc/old`) in v0.68.0 to stage RPC semconv migration.
+- otelgrpc added `OTEL_SEMCONV_STABILITY_OPT_IN` (values `rpc` default, `rpc/dup`, `rpc/old`) in v0.68.0 to stage RPC semconv migration. otelgrpc v0.73.0 (contrib v1.48.0) removes the `rpc/dup` and `rpc/old` values and renames `rpc.response.status_code` to `rpc.status_code` ([CHANGELOG@v1.48.0](https://github.com/open-telemetry/opentelemetry-go-contrib/blob/v1.48.0/CHANGELOG.md)).
 - Contrib v1.45.0 updates instrumentation and detectors to semconv v1.43.0; use the exact versioned semconv package and its generated migration file rather than mixing helpers from older versions.
 
 ## Log bridges attach errors via SetErr (bridge v0.18.0–v0.19.0)
