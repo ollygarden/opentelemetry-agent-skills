@@ -2,7 +2,7 @@
 
 See [Verification harness](../../SKILL.md#verification-harness) for how to run this end-to-end.
 
-`attributes` ships in the `core`, `contrib`, and `k8s` distributions.
+`attributes` ships in the `contrib` and `k8s` distributions; collector-releases v0.167.0 removes it from `core` ([changelog](https://github.com/open-telemetry/opentelemetry-collector-releases/blob/v0.167.0/CHANGELOG.md)).
 
 Config (`attributes-verify.yaml`) — an `upsert` action that sets (or overwrites) an `env` attribute on every span:
 

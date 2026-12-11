@@ -15,7 +15,6 @@ All keys live under the exporter instance — `exporters: { prometheus: { … } 
 | `resource_to_telemetry_conversion` | object | — | **Deprecated** in v0.160.0; use `resource_constant_labels`. In v0.166.0 the `exporter.prometheus.DisableResourceToTelemetryConversion` gate is Beta (on by default), so config validation rejects this block when `enabled` or `exclude_service_attributes` is `true` or `included`/`excluded` is nonempty (a block of only `false` and empty values passes); disable the gate to keep using it while migrating. |
 | `enable_open_metrics` | bool | `false` | When `true`, exposes using OpenMetrics format. Exemplars are exported **only** in OpenMetrics format, and **only** for histograms and monotonic sums (counters). |
 | `without_scope_info` | bool | `false` | When `true`, omits instrumentation-scope labels (`otel_scope_name`, `otel_scope_version`, `otel_scope_schema_url`, and scope attributes). |
-| `add_metric_suffixes` | bool | `true` | **Deprecated** (use `translation_strategy`). **Ignored** in v0.166.0: setting it to `false` no longer drops type/unit suffixes. |
 | `translation_strategy` | string (enum) | — (behaves as `UnderscoreEscapingWithSuffixes`) | Controls how OTLP metric/attribute names are translated to Prometheus names. See [translation_strategy](#translation_strategy). |
 | `sending_queue` | object | disabled | The standard `exporterhelper` queue block. Far less meaningful here than for a pushing exporter (see [advanced.md](advanced.md) and [quirks.md](quirks.md)). |
 
@@ -61,10 +60,11 @@ An empty `endpoint` is not caught by `Config.Validate()`; `endpoint` has no defa
 
 ## Feature gate
 
+`prometheus` exporter v0.167.0 removes `add_metric_suffixes` and the `exporter.prometheusexporter.DisableAddMetricSuffixes` gate ([changelog](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/CHANGELOG.md)): setting the key fails config decoding and naming the gate fails startup. Use `translation_strategy` (`UnderscoreEscapingWithoutSuffixes` replaces `add_metric_suffixes: false`).
+
 | Gate | Stage | Since | Effect |
 |------|-------|-------|--------|
-| `exporter.prometheusexporter.DisableAddMetricSuffixes` | `stable` (since v0.166.0) | v0.132.0 | Always on: the deprecated `add_metric_suffixes` is ignored and `translation_strategy` is always used. Disabling it fails startup. (Spec PR 4533.) |
 | `exporter.prometheus.DisableResourceToTelemetryConversion` | `beta` (since v0.166.0; on by default) | v0.160.0 | Rejects deprecated `resource_to_telemetry_conversion`; use `resource_constant_labels`. |
 | `pkg.translator.prometheus.PermissiveLabelSanitization` | `stable` (since v0.164.0; beta v0.162.0–v0.163.0) | v0.55.0 | Shared with `prometheus_remote_write`. Always on: labels with a leading underscore (`_foo`) are kept instead of being rewritten to `key_foo`. Disabling it fails startup. |
-| `pkg.prometheus.KeepIdentifyingResourceAttributes` | `alpha` | v0.165.0 | Shared with `prometheus_remote_write`. Also keeps `service.name`, `service.namespace`, and `service.instance.id` as `target_info` labels; they still populate `job` and `instance`. |
+| `pkg.prometheus.KeepIdentifyingResourceAttributes` | `beta` (since v0.167.0; on by default) | v0.165.0 | Shared with `prometheus_remote_write`. Keeps `service.name`, `service.namespace`, and `service.instance.id` as `target_info` labels; they still populate `job` and `instance`. Disable it to strip them. |
 | `pkg.translator.prometheus.CorrectUCUMUnits` | `alpha` | v0.165.0 | Shared with `prometheus_remote_write`. Uses spec-compliant UCUM time and byte unit mappings for unit suffixes. |

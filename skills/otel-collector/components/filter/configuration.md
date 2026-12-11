@@ -26,7 +26,7 @@ service:
 | `metric_conditions` | list | — | Metric conditions (contexts: `resource`, `scope`, `metric`, `datapoint`). |
 | `log_conditions` | list | — | Log conditions (contexts: `resource`, `scope`, `log`). |
 | `profile_conditions` | list | — | Profile conditions (contexts: `resource`, `scope`, `profile`). **Development** stability. |
-| `traces` / `metrics` / `logs` / `profiles` | block | — | **Deprecated** per-signal blocks and legacy `include`/`exclude` matchers. See [Legacy configuration](#legacy-configuration). |
+| `traces` / `metrics` / `logs` / `profiles` | block | — | **Deprecated** per-signal OTTL blocks (the legacy `include`/`exclude` matchers are removed in v0.167.0). See [Legacy configuration](#legacy-configuration). |
 
 > **Default `error_mode` is permanently `ignore` since v0.157.0.** Feature-gate history is in [quirks](quirks.md#error_mode-behavior).
 
@@ -90,7 +90,7 @@ Set `context` explicitly only when a condition has no path prefix to infer from 
 
 ## Legacy configuration
 
-Two older forms still work but are **deprecated** and slated for removal; both are documented upstream only for versions before v0.146.0. Prefer `*_conditions` for new configs.
+One older form still works but is **deprecated** and slated for removal; it is documented upstream only for versions before v0.146.0. Prefer `*_conditions` for new configs.
 
 **Deprecated per-signal OTTL blocks** — same conditions, unprefixed paths inside a fixed context. Migrate by moving each into the matching `*_conditions` list with the context prefix:
 
@@ -101,39 +101,4 @@ Two older forms still work but are **deprecated** and slated for removal; both a
 | `logs.resource` / `logs.log_record` | `log_conditions` with `resource.` / `log.` prefix |
 | `profiles.resource` / `profiles.profile` | `profile_conditions` with `resource.` / `profile.` prefix |
 
-**Pre-OTTL include/exclude** (metrics and logs only) — name/attribute/severity matchers. Cannot be combined with any OTTL conditions for the same signal.
-
-Metrics — match by name and/or resource attribute:
-
-```yaml
-metrics:
-  include:
-    match_type: strict   # or regexp
-    metric_names:
-      - "system.cpu.utilization"
-    resource_attributes:
-      - key: "env"
-        value: "production"
-  exclude:
-    match_type: regexp
-    metric_names:
-      - "internal\\..*"
-```
-
-Logs — match by severity, body, or attribute:
-
-```yaml
-logs:
-  include:
-    match_type: strict   # or regexp
-    severity_number:
-      min: "INFO"
-      match_undefined: true
-    bodies:
-      - ".*error.*"
-    record_attributes:
-      - key: "user_id"
-        value: ".*"
-```
-
-Semantics: `include` alone keeps only matches; `exclude` alone drops matches; both means `include` is applied first, then `exclude`. `match_type` is `strict` (exact) or `regexp`. For metrics, a `regexp` block (`cacheenabled`, `cachemaxnumentries`) tunes the regex cache when `match_type: regexp`.
+**Pre-OTTL include/exclude** — `filter` v0.167.0 removes these matchers (`spans`, `metrics.include`/`exclude`/`regexp`, `logs.include`/`exclude`); they now fail config decoding. Rewrite them as `*_conditions` ([changelog](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/CHANGELOG.md)).

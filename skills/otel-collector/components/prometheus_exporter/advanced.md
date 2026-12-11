@@ -53,7 +53,7 @@ OTel exponential histograms are automatically converted to the Prometheus **nati
 
 ## Choosing a `translation_strategy`
 
-`translation_strategy` replaces the deprecated, ignored `add_metric_suffixes` (see [configuration.md](configuration.md#translation_strategy)). Pick by what your consumer expects:
+`translation_strategy` replaces `add_metric_suffixes`, which v0.167.0 removes (see [configuration.md](configuration.md#translation_strategy)). Pick by what your consumer expects:
 
 ```yaml
 exporters:
@@ -66,7 +66,7 @@ exporters:
 - `NoUTF8EscapingWithSuffixes` — keep UTF-8 names, still append suffixes.
 - `NoTranslation` — pass names/labels through unaltered.
 
-Note the content-negotiation caveat: Prometheus may still apply underscore escaping on the wire even when you keep UTF-8. The `exporter.prometheusexporter.DisableAddMetricSuffixes` feature gate (stable in v0.166.0, so always on) forces `translation_strategy` to always be used and the deprecated `add_metric_suffixes` to be ignored.
+Note the content-negotiation caveat: Prometheus may still apply underscore escaping on the wire even when you keep UTF-8.
 
 ## The `sending_queue` caveat
 

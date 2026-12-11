@@ -37,7 +37,7 @@ exporters:
 
 Each exporter request runs `PrepareBatch("INSERT INTO <db>.<table> (<columns>) VALUES")`, appends every row client-side, and sends once, so one request becomes one `INSERT` per table. The metrics exporter groups points by type and runs up to five `INSERT`s concurrently; their errors are joined.
 
-Request size follows the upstream pipeline unless [`sending_queue.batch`](../otlp_exporter/configuration.md#sending_queue) merges requests before each `INSERT`.
+In v0.167.0, [`sending_queue.batch`](../otlp_exporter/configuration.md#sending_queue) is on by default and merges requests before each `INSERT`; disable it to make request size follow the upstream pipeline.
 
 ## Async inserts
 
