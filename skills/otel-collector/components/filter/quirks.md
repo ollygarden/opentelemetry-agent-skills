@@ -38,7 +38,7 @@ All signals are **Alpha** (profiles are **Development**). Config keys can still 
 - You mixed basic (flat string list) and advanced (`context`/`conditions` objects) forms in one signal — use one style.
 
 **Validation error: `cannot use context inferred ... conditions and the settings ... at the same time`.**
-- You mixed `*_conditions` with a deprecated per-signal block or include/exclude for the same signal. Pick one.
+- You mixed `*_conditions` with a deprecated per-signal block for the same signal. Pick one.
 
 **Verifying effectiveness.** The processor emits `processor_filter_spans.filtered`, `processor_filter_datapoints.filtered`, `processor_filter_logs.filtered` (and `processor_filter_profiles.filtered`, development) — watch these to confirm drops.
 

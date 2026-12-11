@@ -62,7 +62,7 @@ Since v0.165.0 the processor's own listed functions are frozen; new processor fu
 
 ## Stability caveats
 
-Traces, metrics, and logs are **Beta**; profiles are **Development**. Beta means breaking changes are rare but config keys can still move; profile support may break. Check the upstream README for the running version before treating any key as stable.
+Traces, metrics, and logs are **Stable** in v0.167.0 ([changelog](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/CHANGELOG.md)); profiles are **Development** and may break. Check the upstream README for the running version before treating any key as stable.
 
 ## Troubleshooting
 

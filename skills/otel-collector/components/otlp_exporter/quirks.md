@@ -7,8 +7,8 @@ The canonical type was renamed from `otlp` to **`otlp_grpc`** in core **v1.50.0*
 ## Exporter batching vs. the `batch` processor
 
 This exporter's `sending_queue` is enabled by default, but queue batching is **disabled by default**;
-how to enable it is in the [shared reference](../../references/exporterhelper.md#sending_queuebatch). The separate `batch` processor is still
-Beta and supported; use it when batching must happen at pipeline level (for example, once before
+how to enable it is in the [shared reference](../../references/exporterhelper.md#sending_queuebatch). Core v0.167.0 deprecates the separate `batch` processor
+([changelog](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.167.0/CHANGELOG.md)); existing pipelines still run and log a migration warning. When batching must happen at pipeline level, use the `queue_batch` processor (for example, once before
 fan-out to several exporters), and place it after processors that may drop data. If both layers are
 enabled, tune them deliberately because double batching can add latency.
 
