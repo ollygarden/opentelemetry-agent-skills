@@ -1,6 +1,6 @@
 # OpenTelemetry Version Index
 
-Versions last changed: 2026-12-10 (UTC). Each version below was the latest release on that date; newer releases may exist.
+Versions last changed: 2026-12-11 (UTC). Each version below was the latest release on that date; newer releases may exist.
 
 ## SDKs
 
@@ -25,8 +25,8 @@ Versions last changed: 2026-12-10 (UTC). Each version below was the latest relea
 |---|---|---|---|
 | Collector core | `1.73.0` / `0.167.0` | [Notes](https://github.com/open-telemetry/opentelemetry-collector/releases/tag/v0.167.0) | Stable `1.x` modules / other `0.x` modules |
 | Collector contrib | `1.6.0` / `0.167.0` | [Notes](https://github.com/open-telemetry/opentelemetry-collector-contrib/releases/tag/v0.167.0) | Stable `1.x` modules / other `0.x` modules |
-| Collector distributions | `0.166.0` | [Notes](https://github.com/open-telemetry/opentelemetry-collector-releases/releases/tag/v0.166.0) | Binaries and images (`otelcol`, `otelcol-contrib`, `otelcol-k8s`, ...); can trail core |
-| Collector builder (OCB) | `0.166.0` | [Notes](https://github.com/open-telemetry/opentelemetry-collector-releases/releases/tag/cmd/builder/v0.166.0) | `ocb` binary; can trail core |
+| Collector distributions | `0.167.0` | [Notes](https://github.com/open-telemetry/opentelemetry-collector-releases/releases/tag/v0.167.0) | Binaries and images (`otelcol`, `otelcol-contrib`, `otelcol-k8s`, ...); can trail core |
+| Collector builder (OCB) | `0.167.0` | [Notes](https://github.com/open-telemetry/opentelemetry-collector-releases/releases/tag/cmd/builder/v0.167.0) | `ocb` binary; can trail core |
 | Collector Helm chart | `0.184.3` | [Notes](https://github.com/open-telemetry/opentelemetry-helm-charts/releases/tag/opentelemetry-collector-0.184.3) | `opentelemetry-collector` chart; chart version is independent of the Collector |
 | Operator | `0.165.0` | [Notes](https://github.com/open-telemetry/opentelemetry-operator/releases/tag/v0.165.0) | Kubernetes Operator; minor version tracks the Collector, patch is the Operator's own |
 | Java agent | `2.34.0` | [Notes](https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/tag/v2.34.0) | `opentelemetry-javaagent` 2.x; embeds its own SDK version |
