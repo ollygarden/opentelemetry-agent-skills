@@ -8,7 +8,7 @@
 ```python
 from opentelemetry import trace               # TracerProvider, get_tracer
 from opentelemetry import metrics             # MeterProvider, get_meter
-from opentelemetry._logs import get_logger_provider  # LoggerProvider access
+from opentelemetry.logs import get_logger_provider  # LoggerProvider access
 from opentelemetry import baggage
 from opentelemetry import context
 from opentelemetry import propagate           # inject / extract
@@ -18,14 +18,14 @@ from opentelemetry import propagate           # inject / extract
 ```python
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.metrics import MeterProvider
-from opentelemetry.sdk._logs import LoggerProvider
+from opentelemetry.sdk.logs import LoggerProvider
 from opentelemetry.sdk.resources import Resource
 ```
 
 SDK packages ship in `opentelemetry-sdk`. The API packages ship in `opentelemetry-api`. Application code should import from the API; SDK imports belong in bootstrap/setup code.
 The trace and metrics API surfaces are stable. In 1.45.2, the Logs API is under active
 stabilization, even though it is distributed in the stable-versioned
-`opentelemetry-api` package.
+`opentelemetry-api` package. `opentelemetry-api`/`opentelemetry-sdk` 1.46.0 stabilize logs as `opentelemetry.logs` / `opentelemetry.sdk.logs`; the `_logs` modules are deprecated aliases ([CHANGELOG@v1.46.1](https://github.com/open-telemetry/opentelemetry-python/blob/v1.46.1/CHANGELOG.md)).
 
 ## Global API Access
 
@@ -34,8 +34,8 @@ stabilization, even though it is distributed in the stable-versioned
 from opentelemetry import trace, metrics
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.metrics import MeterProvider
-from opentelemetry.sdk._logs import LoggerProvider
-from opentelemetry._logs import set_logger_provider
+from opentelemetry.sdk.logs import LoggerProvider
+from opentelemetry.logs import set_logger_provider
 
 tracer_provider = TracerProvider(resource=resource)
 trace.set_tracer_provider(tracer_provider)
@@ -60,7 +60,7 @@ meter_provider.remove_metric_reader(reader)
 ```
 
 SDK 1.44.0 also publicly exports `SynchronousMultiLogRecordProcessor` and
-`ConcurrentMultiLogRecordProcessor` from `opentelemetry.sdk._logs`. Pass one as
+`ConcurrentMultiLogRecordProcessor` from `opentelemetry.sdk.logs`. Pass one as
 `LoggerProvider(multi_log_record_processor=...)` when processor fan-out needs an
 explicit sequential or parallel strategy; the default is synchronous.
 
@@ -244,7 +244,7 @@ Package required: `opentelemetry-instrumentation-logging`
 
 ```python
 import logging
-from opentelemetry._logs import get_logger_provider
+from opentelemetry.logs import get_logger_provider
 from opentelemetry.instrumentation.logging.handler import LoggingHandler
 
 # Attach to the root logger so all loggers inherit it
@@ -262,7 +262,7 @@ The handler automatically injects the active span's `trace_id` and `span_id` int
 Since contrib 0.65b0, attributes that a configured stdlib formatter adds to the
 `LogRecord` are also included in the exported OTel log attributes.
 
-> **Deprecated path:** `opentelemetry.sdk._logs.LoggingHandler` is deprecated since SDK 1.40.0/0.61b0. Always import from `opentelemetry.instrumentation.logging.handler`.
+> **Deprecated path:** `opentelemetry-sdk` 1.40.0 deprecated `opentelemetry.sdk._logs.LoggingHandler` and 1.46.0 removed it ([CHANGELOG@v1.46.1](https://github.com/open-telemetry/opentelemetry-python/blob/v1.46.1/CHANGELOG.md)). Always import from `opentelemetry.instrumentation.logging.handler`.
 
 ### `LoggingInstrumentor` behavior
 

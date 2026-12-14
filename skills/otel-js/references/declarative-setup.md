@@ -1,12 +1,12 @@
 # JavaScript/Node.js SDK Setup with Declarative Configuration
 
-Configure the OpenTelemetry SDK in Node.js via declarative YAML. The
-`@opentelemetry/configuration` package parses and validates the YAML file;
+Configure the OpenTelemetry SDK in Node.js via declarative YAML. In 0.302.0 the
+`@opentelemetry/sdk-config` package (renamed from `@opentelemetry/configuration`, [CHANGELOG@experimental/v0.302.0](https://github.com/open-telemetry/opentelemetry-js/blob/experimental/v0.302.0/experimental/CHANGELOG.md)) parses and validates the YAML file;
 `@opentelemetry/sdk-node` applies it during startup.
 
 For the YAML configuration schema, load the `otel-declarative-config` skill.
 
-> **Status**: The `@opentelemetry/configuration` package is experimental. The API may change
+> **Status**: The `@opentelemetry/sdk-config` package is experimental. The API may change
 > between releases.
 
 ## Sources of Truth
@@ -16,7 +16,7 @@ skill. For JS-specific facts:
 
 | Fact | Fetch |
 |---|---|
-| Latest `@opentelemetry/configuration` | `npm view @opentelemetry/configuration version` |
+| Latest `@opentelemetry/sdk-config` (named `@opentelemetry/configuration` through 0.301.x) | `npm view @opentelemetry/sdk-config version` |
 | Latest `@opentelemetry/sdk-node` | `npm view @opentelemetry/sdk-node version` |
 | Latest `@opentelemetry/auto-instrumentations-node` | `npm view @opentelemetry/auto-instrumentations-node version` |
 | Released package status at `0.301.2` | `WebFetch https://raw.githubusercontent.com/open-telemetry/opentelemetry-js/experimental/v0.301.2/experimental/packages/configuration/README.md` and `WebFetch https://raw.githubusercontent.com/open-telemetry/opentelemetry-js/experimental/v0.301.2/experimental/packages/opentelemetry-sdk-node/README.md` |
@@ -49,7 +49,7 @@ node --import ./dist/instrumentation.js ./dist/index.js
 ```
 
 When `OTEL_CONFIG_FILE` is set, `@opentelemetry/sdk-node`'s experimental `startNodeSdk()`
-helper parses that path with `@opentelemetry/configuration`'s `parseConfigFile()` and uses
+helper parses that path with `@opentelemetry/sdk-config`'s `parseConfigFile()` and uses
 the model to configure providers. If `OTEL_CONFIG_FILE` is unset, `startNodeSdk()` builds the
 SDK from environment variables itself. If it is set but unreadable or invalid, it logs a
 diagnostic error and returns a no-op SDK rather than falling back to env vars. In 0.301.x,
@@ -70,7 +70,7 @@ Use `.yaml` or `.yml` filenames in examples and docs by convention. In 0.301.2,
 
 For the canonical structure, fetch `examples/otel-sdk-config.yaml` (see the
 `otel-declarative-config` skill's Sources of Truth), then check the installed
-`@opentelemetry/configuration` package or its matching source/fixtures for runtime support.
+`@opentelemetry/sdk-config` package or its matching source/fixtures for runtime support.
 Per the owner record ([`otel-declarative-config` runtime compatibility](../../otel-declarative-config/references/runtime-compatibility.md)),
 `@opentelemetry/configuration` 0.301.2 generates its config types from schema v1.1.0, as has
 every release since the pinned 0.220.0 line (including the
@@ -134,7 +134,7 @@ The zero-code `@opentelemetry/auto-instrumentations-node/register` entry point s
 ## Key API Facts
 
 - **Import order matters**: Telemetry setup must be imported and started before any other application imports. Auto-instrumentation patches modules at require/import time.
-- **`@opentelemetry/sdk-node` is experimental**. `new NodeSDK()` is the startup mechanism its README documents; the experimental `startNodeSdk()` helper is the only one that reads `OTEL_CONFIG_FILE`, and since 0.301.0 the CHANGELOG calls it a viable replacement for env-based setup (similar, not identical, options). Both handle context manager, propagator, and provider registration automatically.
+- **`@opentelemetry/sdk-node` is experimental**. Its 0.302.0 README documents both `new NodeSDK()` and the newer `startNodeSdk()`, calling `startNodeSdk()` the eventual replacement; the experimental `startNodeSdk()` helper is the only one that reads `OTEL_CONFIG_FILE`, and since 0.301.0 the CHANGELOG calls it a viable replacement for env-based setup (similar, not identical, options). Both handle context manager, propagator, and provider registration automatically.
 - **v2.0 migration**: the `Resource` class is not exported. Use `resourceFromAttributes()`, `defaultResource()`, `emptyResource()` instead.
 - **2.9.0 / 0.220.0 migration note**: `@opentelemetry/sdk-node` uses `@opentelemetry/sdk-trace`; the `node` and `tracing` namespace re-exports were deprecated and are removed in 0.300.0. Import trace SDK types/classes directly from their packages.
 - **2.10.0 / 0.221.0 propagator note**: Selecting `jaeger` through `OTEL_PROPAGATORS` or declarative config emits a deprecation warning. Use `tracecontext`; 0.300.0 removed `jaeger` entirely.
