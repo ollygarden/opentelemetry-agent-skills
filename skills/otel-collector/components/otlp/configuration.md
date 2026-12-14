@@ -105,7 +105,7 @@ Both `grpc.tls` and `http.tls` use `configtls.ServerConfig`. Common keys:
 |-----|------|---------|
 | `cert_file` | string | Server certificate (enables TLS). |
 | `key_file` | string | Server private key. |
-| `ca_file` | string | CA bundle used to verify client certificates. |
+| `ca_file` | string | Not used by servers. Core v0.167.0 rejects it without `client_ca_file` (beta gate `pkg.configtls.ValidateServerCAFile`, [changelog](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.167.0/CHANGELOG.md)); use `client_ca_file` to verify client certificates. |
 | `client_ca_file` | string | CA bundle for mutual TLS — require and verify client certs. |
 
 See `config/configtls` for the full set (min/max version, cipher suites, reload interval).

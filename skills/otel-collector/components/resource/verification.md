@@ -2,7 +2,7 @@
 
 See [Verification harness](../../SKILL.md#verification-harness) for how to run this end-to-end.
 
-`resource` ships in the `core`, `contrib`, and `k8s` distributions.
+`resource` ships in the `contrib` and `k8s` distributions; collector-releases v0.167.0 removes it from `core` ([changelog](https://github.com/open-telemetry/opentelemetry-collector-releases/blob/v0.167.0/CHANGELOG.md)).
 
 Config (`resource-verify.yaml`) — an `upsert` action that sets (or overwrites) the `deployment.environment.name` **resource** attribute:
 

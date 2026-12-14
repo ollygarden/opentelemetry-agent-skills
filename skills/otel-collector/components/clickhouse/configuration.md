@@ -34,7 +34,7 @@ All keys live under `exporters: { clickhouse: { … } }`. Exporter facts come fr
 
 ## Queue and retry
 
-`sending_queue` and `retry_on_failure` keep the core v0.165.0 defaults (`NewDefaultQueueConfig`, `NewDefaultBackOffConfig`); keys and validation are in [`sending_queue`](../otlp_exporter/configuration.md#sending_queue) and [`retry_on_failure`](../otlp_exporter/configuration.md#retry_on_failure).
+`retry_on_failure` keeps the core default (`NewDefaultBackOffConfig`); contrib v0.167.0 enables `sending_queue` with `batch` by default for this exporter ([changelog](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/CHANGELOG.md)); keys and validation are in [`sending_queue`](../otlp_exporter/configuration.md#sending_queue) and [`retry_on_failure`](../otlp_exporter/configuration.md#retry_on_failure).
 
 **Connection pool.** Since v0.165.0, with the queue enabled, `max_open_conns` defaults to `num_consumers`, times 5 for the metrics exporter because it inserts its five metric types concurrently, and `max_idle_conns` to the same value, capped at the final `max_open_conns`. A positive value in `endpoint` or `connection_params` wins; zero or a negative value gets the default without the metrics ×5. So 10 consumers with `max_open_conns=3` cap metrics at 3 open and 3 idle connections. With the queue disabled, unset or non-positive values get the driver defaults: 5 idle, and idle + 5 open. Each signal's exporter [instance](../../SKILL.md#named-instances) opens its own pool.
 
