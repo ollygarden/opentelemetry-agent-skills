@@ -17,7 +17,7 @@ A client that disconnects first cancels the pipeline call. The record counted as
 
 ## Secrets in telemetry
 
-- `header_attribute_regex` does not exclude the `required_header` key: `^X-.*` stored the token as `header.X-Auth-Token` (observed). The [header code](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/webhookeventreceiver/req_to_log.go#L97-L107) checks only the regex, although its comment says that it skips that key. Match exact names, such as `^X-Event-Type$`.
+- `header_attribute_regex` does not exclude the `required_header` key: `^X-.*` stored the token as `header.X-Auth-Token` (observed). The [header code](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/webhookeventreceiver/req_to_log.go#L96-L107) checks only the regex, although its comment says that it skips that key. Match exact names, such as `^X-Gitlab-(Event|Instance)$`.
 - With an `auth` extension, `.*` also stores the `Authorization` header. The `bearertokenauth` token and the `basic_auth` user and password became `header.Authorization` (observed).
 - Query parameters become resource attributes: `?token=…` is stored, and `?service.name=…` sets `service.name` (observed).
 - A 500 response returns the pipeline's error text to the sender, which can include the exporter URL (observed).
