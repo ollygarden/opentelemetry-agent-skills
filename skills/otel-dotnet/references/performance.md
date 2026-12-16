@@ -155,7 +155,7 @@ summary when it shuts down.
 var processor = new SimpleActivityExportProcessor(exporter);
 ```
 
-When using `AddOtlpExporter()`, set `ExportProcessorType = ExportProcessorType.Simple`.
+`AddOtlpExporter()` with `ExportProcessorType = ExportProcessorType.Simple` does not use this processor: in OTLP exporter 1.22.0 (breaking) it exports each item in order on a processor thread, queues at most 2048, and may not have exported when `Stop()` returns. Call `ForceFlush()` and check its result to wait ([CHANGELOG@core-1.22.0](https://github.com/open-telemetry/opentelemetry-dotnet/blob/core-1.22.0/src/OpenTelemetry.Exporter.OpenTelemetryProtocol/CHANGELOG.md)).
 
 ---
 
@@ -354,8 +354,9 @@ Since core 1.20.1, disk retry storage is partitioned per exporter `Protocol`/`En
 so payloads stored on disk by earlier versions are not resent after upgrading.
 
 Since core 1.21.0 (breaking), on non-Windows .NET, creating the exporter with disk retry throws
-`UnauthorizedAccessException` when another user could modify the retry directory or a parent
-(sticky dirs such as `/tmp` are allowed).
+`UnauthorizedAccessException` when another user could modify the retry directory or a parent.
+In OTLP exporter 1.22.0 (breaking), group- or other-writable directories are rejected even with the
+sticky bit (such as `/tmp`), as are paths whose owner cannot be determined ([CHANGELOG@core-1.22.0](https://github.com/open-telemetry/opentelemetry-dotnet/blob/core-1.22.0/src/OpenTelemetry.Exporter.OpenTelemetryProtocol/CHANGELOG.md)).
 `OTEL_DOTNET_EXPERIMENTAL_OTLP_DISK_RETRY_CHECK_PERMISSIONS=false` disables the check; see the
 exporter README's "Experimental features" for the exact rule and trade-off.
 
@@ -363,7 +364,7 @@ Retry is not enabled by default. For production resilience, consider placing an 
 
 ### Exporter Processor Type
 
-The OTLP exporter defaults to `ExportProcessorType.Batch`. Switch to `Simple` only for development or CLI tools:
+The OTLP exporter defaults to `ExportProcessorType.Batch`. Switch to `Simple` only for development or CLI tools; in 1.22.0 it does not export on the ending thread, so call `ForceFlush()` before exit:
 
 ```csharp
 .AddOtlpExporter(options =>
