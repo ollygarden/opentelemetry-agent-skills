@@ -16,9 +16,9 @@ The `prometheus` **receiver** (a scrape ingress) and this `prometheus` **exporte
 
 The exporter holds an in-memory accumulator. A series stays exposed only as long as it keeps getting updates within `metric_expiration` (default **5m**); after that it is dropped from `/metrics`. Because the state is in-memory, all accumulated values — including counters — **reset when the collector restarts**, which a scraping Prometheus will see as a counter reset.
 
-## `add_metric_suffixes` is deprecated — prefer `translation_strategy`
+## `add_metric_suffixes` is removed — use `translation_strategy`
 
-`add_metric_suffixes` is **deprecated** and, in v0.166.0, always **ignored**: the `exporter.prometheusexporter.DisableAddMetricSuffixes` feature gate is Stable, so `translation_strategy` is always used, and an unset strategy behaves as `UnderscoreEscapingWithSuffixes` (counters get `_total`). `add_metric_suffixes: false` no longer drops suffixes; set `translation_strategy` to a `WithoutSuffixes` value instead.
+v0.167.0 removes `add_metric_suffixes` ([changelog](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/CHANGELOG.md)), so setting it fails config decoding. An unset `translation_strategy` behaves as `UnderscoreEscapingWithSuffixes` (counters get `_total`); to drop suffixes, set a `WithoutSuffixes` value.
 
 ## Exemplars need OpenMetrics, and only on histograms/counters
 

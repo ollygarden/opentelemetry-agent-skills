@@ -95,7 +95,7 @@ Values hold for the named releases; check the current release before relying on 
 | Weaver pinned by semantic-conventions | `v1.43.0`: `v0.24.2`; `v1.44.0`: `v0.25.1`; `v1.45.0`: `v0.28.0` |
 | semconv `v1.44.0` and `v1.45.0` models with Weaver `v0.28.0` | `weaver registry check -r model` (with or without `--v2`) exits 0; warnings only: its `definition/2` files, its manifest (no `file_format`), and in `v1.45.0` signals without `requirement_level`; `--future` exits 1 |
 
-Changelog-marked breaking changes after `v0.26.1` are in `registry live-check`, `registry infer`, and `registry mcp` (`v0.27.0`); `v0.28.0` warns when an entity `identity` reference sets `requirement_level`. When moving a pin up from `v0.26.x`, add the manifest `file_format` in the same change, not before (`v0.26.x` rejects it).
+Changelog-marked breaking changes from `v0.26.1` to `v0.28.0` are in `registry live-check`, `registry infer`, and `registry mcp` (`v0.27.0`); `v0.28.0` warns when an entity `identity` reference sets `requirement_level`. When moving a pin up from `v0.26.x`, add the manifest `file_format` in the same change, not before (`v0.26.x` rejects it).
 
 Evidence: Weaver source at `v0.26.1` and `v0.28.0`, `CHANGELOG.md`, and `schemas/definition-manifest.v2.json` at `v0.28.0`; `dependencies.Dockerfile` at each semantic-conventions tag.
 

@@ -15,8 +15,8 @@
 Sends telemetry in **OTLP over gRPC** to a downstream OTLP endpoint — another Collector's `otlp` receiver, or any OTLP/gRPC backend. It is the standard egress for a pipeline and supports traces, metrics, and logs at **Stable** stability (profiles are **Alpha**). The canonical type is **`otlp_grpc`**, renamed from `otlp` in core v1.50.0 to disambiguate it from the separate `otlphttp` exporter (OTLP over HTTP). The old name **`otlp` still works** as a deprecated alias — and is what the vast majority of existing configs use — so both `exporters: { otlp: … }` and `exporters: { otlp_grpc: … }` configure this component. Only `endpoint` is required; gRPC requests are **gzip-compressed by default**.
 
 The exporter's `sending_queue` and `retry_on_failure` are enabled by default; queue **batching is
-opt-in** ([configuration.md](configuration.md#sending_queue)). The separate `batch` processor
-remains Beta and supported for pipeline-level batching; see [quirks.md](quirks.md).
+opt-in** ([configuration.md](configuration.md#sending_queue)). Core v0.167.0 deprecates the separate `batch` processor
+([changelog](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.167.0/CHANGELOG.md)); see [quirks.md](quirks.md).
 
 ## Main use-cases
 
@@ -36,7 +36,7 @@ Avoid when:
 - `otlphttp` exporter — the sibling that speaks OTLP over **HTTP** instead of gRPC; pick it when the backend has no gRPC endpoint.
 - [`load_balancing`](../load_balancing/README.md) — wraps a per-backend `otlp` exporter under `protocol.otlp`; its queue/retry defaults and TLS settings are this exporter's.
 - [`memory_limiter`](../memory_limiter/README.md) — the back-pressure guard at the **front** of the pipeline this exporter terminates.
-- The **`batch` processor** — still supported for pipeline-level batching; distinct from the exporter's opt-in `sending_queue.batch`.
+- The **`batch` processor** — deprecated in core v0.167.0 (the `queue_batch` processor covers pipeline-level batching); distinct from the exporter's opt-in `sending_queue.batch`.
 
 ## Details
 

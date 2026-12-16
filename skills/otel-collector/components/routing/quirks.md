@@ -6,7 +6,7 @@ If a piece of telemetry matches no route and `default_pipelines` is not set, it 
 
 ## `error_mode: propagate` drops the payload on OTTL errors
 
-With `error_mode: propagate`, any OTTL evaluation error — a missing attribute, a type mismatch — makes the connector return an error and the **whole payload is dropped** from the collector. The default is `ignore` (since v0.157.0). The `connector.routing.defaultErrorModeIgnore` gate is Stable since v0.165.0 and cannot be disabled; on v0.157.0–v0.164.x, disabling it restores `propagate`. `ignore` logs the error and sends the payload to `default_pipelines`, so it rescues data only when `default_pipelines` is set. Guard fragile conditions with nil checks (`resource.attributes["k"] != nil and resource.attributes["k"] == "v"`) so a missing key doesn't error in the first place.
+With `error_mode: propagate`, any OTTL evaluation error — a missing attribute, a type mismatch — makes the connector return an error and the **whole payload is dropped** from the collector. The default is `ignore` (since v0.157.0). The `connector.routing.defaultErrorModeIgnore` gate was Stable on v0.165.0–v0.166.x and is removed in v0.167.0, so naming it in `--feature-gates` fails startup; on v0.157.0–v0.164.x, disabling it restores `propagate`. `ignore` logs the error and sends the payload to `default_pipelines`, so it rescues data only when `default_pipelines` is set. Guard fragile conditions with nil checks (`resource.attributes["k"] != nil and resource.attributes["k"] == "v"`) so a missing key doesn't error in the first place.
 
 ## `action` defaults to `move`, so matched data skips `default_pipelines`
 
