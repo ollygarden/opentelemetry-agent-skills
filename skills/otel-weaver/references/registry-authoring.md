@@ -117,7 +117,7 @@ Notes:
 - `instrument` is one of `counter`, `updowncounter`, `histogram`, `gauge`.
 - Counter and UpDownCounter names should not append `_total`.
 - Duration instruments should use `s`. Bucket boundaries scale accordingly (e.g. `0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5`).
-- Signal-level `requirement_level` is `recommended` or `opt_in`; it defaults to `recommended`, but omitting it draws a v0.28.0 "will be required in the future" warning (an error under `--future`). This field is separate from each attribute reference's requirement level.
+- Signal-level `requirement_level` (as in these `v0.28.0` examples) is `recommended` or `opt_in`; on `v0.28.0` omitting it draws a "will be required in the future" warning (an error under `--future`). `v0.30.0` removes it: setting it is ignored with a warning (an error under `--future`), so drop the signal-level lines when moving to `v0.30.0` ([version compatibility](ci-integration.md#version-compatibility)). This field is separate from each attribute reference's requirement level.
 - `attributes:` here are by `ref` only. Declare attributes once in `attributes.yaml` and reference them across metrics, spans, and events.
 - Attribute references cannot set `stability` or `deprecated` in v2; those fields come from the referenced definition.
 
@@ -151,7 +151,7 @@ Notes:
 - For internal business spans with static names, put the dotted type identifier in `name.note` and render the resolved `span.name.note` string at runtime.
 - Upstream OTel HTTP/db/messaging spans use `{action} {target}` patterns derived from attributes — those should not appear in an org-local registry.
 - `sampling_relevant: true` flags attributes that the SDK should make available at sampling time.
-- Signal-level `requirement_level` is also available on events and entities.
+- Signal-level `requirement_level` also applies to events and entities on `v0.28.0`; `v0.30.0` removes it there too.
 
 ## Entities
 
@@ -184,4 +184,4 @@ Fast feedback loop:
 weaver registry check --v2 -r ./telemetry/registry/
 ```
 
-Expected diagnostic noise: `File format definition/2 is not yet stable` (a warning for each custom v2 definition file). This is normal; its status by Weaver version is in [version compatibility](ci-integration.md#version-compatibility). `--future` elevates that format warning to an error, so it cannot yet be used for a custom `definition/2` registry.
+Expected diagnostic noise through `v0.28.0`: `File format definition/2 is not yet stable` (a warning for each custom v2 definition file). This is normal; its status by Weaver version is in [version compatibility](ci-integration.md#version-compatibility). Through `v0.28.0`, `--future` elevates that format warning to an error, so it cannot be used for a custom `definition/2` registry; `v0.30.0` no longer emits the warning.
