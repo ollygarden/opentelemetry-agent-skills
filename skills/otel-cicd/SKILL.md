@@ -23,11 +23,11 @@ Use the `otel-collector` skill for other components and Collector-wide rules,
 | CI/CD systems with built-in OTLP export (Jenkins, Argo Workflows, ...) | the tool's exporter | varies | [native-integrations.md](references/native-integrations.md) |
 | A custom pipeline runner, or spans and metrics you emit yourself | an SDK following the conventions | traces, metrics | [semantic-conventions.md](references/semantic-conventions.md) |
 
-Facts that most often go wrong, at collector-contrib v0.166.0 and semantic-conventions v1.45.0
+Facts that most often go wrong, at collector-contrib v0.167.0 and semantic-conventions v1.46.0
 (values hold for the named releases; check the current release before relying on them):
 
 - The `github` and `gitlab` receivers ship only in `otelcol-contrib`. `github` is alpha; `gitlab` is alpha in its
-  metadata, but the v0.166.0 factory registers it as development. Webhooks are push-only: GitHub
+  metadata, but the v0.167.0 factory registers it as development. Webhooks are push-only: GitHub
   or GitLab must reach the Collector, and the default `localhost:8080` endpoint is loopback only.
 - The `github` receiver needs a `scrapers` entry even for traces only.
 - The `gitlab` receiver has no metrics, accepts only pipeline events, and compares `secret` with

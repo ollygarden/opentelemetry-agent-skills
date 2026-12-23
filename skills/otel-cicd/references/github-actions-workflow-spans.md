@@ -24,7 +24,7 @@ check the current release before relying on them.
   convention enum as `success` to `success`, `failure` to `failure`, `cancelled` to
   `cancellation`, `skipped` to `skip`. `error.type` on `failure` or `error` takes a low-cardinality
   class, or the conventions' fallback `_OTHER` when no class is known
-  ([error registry](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/registry/attributes/error.md)).
+  ([error registry](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/registry/attributes/error.md)).
 - **Timing.** The run's `run_started_at` comes from `GET /repos/{owner}/{repo}/actions/runs/{run_id}`,
   and every job's `id`, `started_at`, `completed_at`, conclusion and steps from
   `GET /repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}/jobs`, which returns
@@ -35,9 +35,9 @@ check the current release before relying on them.
   `cicd.pipeline.run.url.full`, `vcs.*`) belongs on every span of the run, including in-job
   processes, for example through `OTEL_RESOURCE_ATTRIBUTES`. Its `,` and `=` characters MUST be
   percent-encoded and others MAY be
-  ([resource SDK](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.63.0/specification/resource/sdk.md#specifying-resource-information-via-an-environment-variable)),
-  but Ruby's `opentelemetry-sdk` 1.13.1 splits on `,` and `=` without percent-decoding
-  ([resource.rb](https://github.com/open-telemetry/opentelemetry-ruby/blob/opentelemetry-sdk/v1.13.1/sdk/lib/opentelemetry/sdk/resources/resource.rb)),
+  ([resource SDK](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.64.0/specification/resource/sdk.md#specifying-resource-information-via-an-environment-variable)),
+  but Ruby's `opentelemetry-sdk` 1.14.0 splits on `,` and `=` without percent-decoding
+  ([resource.rb](https://github.com/open-telemetry/opentelemetry-ruby/blob/opentelemetry-sdk/v1.14.0/sdk/lib/opentelemetry/sdk/resources/resource.rb)),
   so values free of `,`, `=` and `%` work everywhere (spaces are fine).
 - **A Collector inside a job.** It must be listening before senders start (poll its OTLP port or
   health check). An in-memory `sending_queue` can lose data still queued at

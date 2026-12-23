@@ -10,9 +10,9 @@ check the current release before relying on them.
 
 ## The specification
 
-[Environment Variables as Context Propagation Carriers](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.63.0/specification/context/env-carriers.md)
-is **Stable** in specification v1.63.0 (Release Candidate since v1.59.0; see the
-[CHANGELOG](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.63.0/CHANGELOG.md)).
+[Environment Variables as Context Propagation Carriers](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.64.0/specification/context/env-carriers.md)
+is **Stable** in specification v1.64.0 (Stable since v1.63.0, Release Candidate since v1.59.0; see the
+[CHANGELOG](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.64.0/CHANGELOG.md)).
 It names CI/CD environments as a use case.
 
 - The configured propagators choose the keys; the carrier only normalizes them. With the default
@@ -32,18 +32,18 @@ It names CI/CD environments as a use case.
 The carriers are APIs only: none of these SDKs reads `TRACEPARENT` on its own. Application code
 calls the configured propagator's extract (or inject) with the carrier, then uses the returned
 context as the parent. The
-[compliance matrix](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.63.0/spec-compliance-matrix.md)
+[compliance matrix](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.64.0/spec-compliance-matrix.md)
 tracks support per language.
 
 | Language | Package and API | Status | First release |
 |---|---|---|---|
-| Go | `go.opentelemetry.io/contrib/propagators/envcar`, `&envcar.Carrier{}` (pointer receivers; set `SetEnvFunc` to inject) | experimental module; its go.mod requires Go 1.25 | v0.67.0 ([`otel-go`](../../otel-go/references/instrumentation-libraries.md#propagators)); core `go.opentelemetry.io/otel` has no env carrier |
+| Go | `go.opentelemetry.io/contrib/propagators/envcar`, `&envcar.Carrier{}` (pointer receivers; set `SetEnvFunc` to inject) | experimental module; at v0.73.0 its go.mod requires Go 1.26 | v0.67.0 ([`otel-go`](../../otel-go/references/instrumentation-libraries.md#propagators)); core `go.opentelemetry.io/otel` has no env carrier |
 | Java | `io.opentelemetry:opentelemetry-api-incubator`, `io.opentelemetry.api.incubator.propagation.EnvironmentGetter` / `EnvironmentSetter` | incubating (alpha) | [v1.60.0](https://github.com/open-telemetry/opentelemetry-java/releases/tag/v1.60.0); normalization changed in v1.61.0 |
 | Python | `opentelemetry-api`, `opentelemetry.propagators._envcarrier.EnvironmentGetter` / `EnvironmentSetter` | private module | [v1.40.0](https://github.com/open-telemetry/opentelemetry-python/releases/tag/v1.40.0); `get` takes the environment mapping as its first argument from v1.44.0 ([`otel-python`](../../otel-python/references/breaking-changes.md)) |
 | JavaScript | `@opentelemetry/propagator-env-carrier`, `EnvironmentGetter` / `EnvironmentSetter` | experimental (0.x) | [0.220.0](https://github.com/open-telemetry/opentelemetry-js/releases/tag/experimental/v0.220.0) |
 | .NET | `OpenTelemetry.Api`, `OpenTelemetry.Context.Propagation.EnvironmentVariableCarrier` | stable | [core-1.21.0](https://github.com/open-telemetry/opentelemetry-dotnet/releases/tag/core-1.21.0) (experimental from 1.16.0-rc.1); extract/inject in [`otel-dotnet`](../../otel-dotnet/references/api.md#propagation) |
 | C++ | `opentelemetry::context::propagation::EnvironmentCarrier` | API | [v1.26.0](https://github.com/open-telemetry/opentelemetry-cpp/releases/tag/v1.26.0) |
-| Ruby | none at [`opentelemetry-api/v1.11.1`](https://github.com/open-telemetry/opentelemetry-ruby/tree/opentelemetry-api/v1.11.1/api/lib/opentelemetry/context/propagation) | n/a | n/a; extraction with a hash getter is in [`otel-ruby`](../../otel-ruby/references/api.md#propagation-and-fiber-local-context) |
+| Ruby | none at [`opentelemetry-api/v1.12.0`](https://github.com/open-telemetry/opentelemetry-ruby/tree/opentelemetry-api/v1.12.0/api/lib/opentelemetry/context/propagation) | n/a | n/a; extraction with a hash getter is in [`otel-ruby`](../../otel-ruby/references/api.md#propagation-and-fiber-local-context) |
 
 Without a carrier (Ruby, an older SDK, or a Go module too old for `envcar`), extract from a map
 built from the environment, for example Ruby's `{"traceparent" => ENV["TRACEPARENT"]}` with a hash

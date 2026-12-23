@@ -1,17 +1,17 @@
 # Webhook event receiver (`webhook_event`)
 
-Facts for the contrib [`webhookeventreceiver`](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/receiver/webhookeventreceiver)
-at collector-contrib [v0.166.0](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/CHANGELOG.md),
+Facts for the contrib [`webhookeventreceiver`](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.167.0/receiver/webhookeventreceiver)
+at collector-contrib [v0.167.0](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/CHANGELOG.md),
 for keeping raw GitHub or GitLab webhook payloads as logs next to the `github` or `gitlab`
 receiver's traces. Values hold for the named releases; check the current release before relying on
 them.
 
 ## Identity
 
-| Fact | Value at v0.166.0 | Source |
+| Fact | Value at v0.167.0 | Source |
 |---|---|---|
-| Component type | `webhook_event`; `webhookevent` is a deprecated alias | [metadata.yaml](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/webhookeventreceiver/metadata.yaml); renamed in [v0.154.0](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/CHANGELOG.md#L3953) |
-| Signals and stability | logs, beta | metadata.yaml; beta since [v0.133.0](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/CHANGELOG.md#L7508) |
+| Component type | `webhook_event`; `webhookevent` is a deprecated alias | [metadata.yaml](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/webhookeventreceiver/metadata.yaml); renamed in [v0.154.0](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/CHANGELOG.md#L4256) |
+| Signals and stability | logs, beta | metadata.yaml; beta since [v0.133.0](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/CHANGELOG.md#L7811) |
 | Distribution | `otelcol-contrib` only | metadata.yaml |
 
 It is a generic receiver: it accepts any POST body and does not know GitHub or GitLab event types.
@@ -23,8 +23,8 @@ Each request becomes one log record whose string body is the whole request body,
 parameters become resource attributes. Headers matching `header_attribute_regex` become
 `header.<Canonical-Name>` log attributes whose values are string arrays (for example
 `header.X-Github-Event` = `["workflow_run"]`). `convert_headers_to_attributes` is accepted but
-has no effect at v0.166.0. Records carry an observed timestamp but no trace context
-([req_to_log.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/webhookeventreceiver/req_to_log.go)).
+has no effect at v0.167.0. Records carry an observed timestamp but no trace context
+([req_to_log.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/webhookeventreceiver/req_to_log.go)).
 
 Relating payloads to traces is one-to-many, because this receiver logs every delivery while the
 traces receivers keep only finished runs:
@@ -43,12 +43,13 @@ traces receivers keep only finished runs:
   `finished_at` ([gitlab-receiver.md](gitlab-receiver.md#spans)).
 - The body is a string: extract the fields in the backend, or parse it with OTTL `ParseJSON` in a
   `transform` processor (`otel-ottl` skill). Compare parsed numbers with the receivers' integer
-  IDs.
+  IDs: `ParseJSON` returns numbers as doubles unless its optional `parse_ints` argument is `true`
+  (since [v0.167.0](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/CHANGELOG.md#L151)).
 
 ## Configuration
 
 ```yaml
-# webhook_event receiver: otelcol-contrib only; logs beta at v0.166.0
+# webhook_event receiver: otelcol-contrib only; logs beta at v0.167.0
 receivers:
   webhook_event/github:
     endpoint: 0.0.0.0:8088              # required, no default
@@ -68,16 +69,16 @@ service:
       exporters: [debug]
 ```
 
-Source: [README configuration](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/webhookeventreceiver/README.md#configuration),
-[config.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/webhookeventreceiver/config.go),
-[factory.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/webhookeventreceiver/factory.go).
+Source: [README configuration](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/webhookeventreceiver/README.md#configuration),
+[config.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/webhookeventreceiver/config.go),
+[factory.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/webhookeventreceiver/factory.go).
 
-- `hmac_signature` (since [v0.157.0](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/CHANGELOG.md#L3292))
+- `hmac_signature` (since [v0.157.0](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/CHANGELOG.md#L3595))
   checks an HMAC-SHA256 hex digest of the raw body and rejects missing or invalid signatures with
   401.
 - `required_header` (`key`, `value`) requires an exact header value. GitLab sends its secret token
   in `X-Gitlab-Token`, so `{key: X-Gitlab-Token, value: ${env:GITLAB_WEBHOOK_TOKEN}}` authenticates
-  GitLab deliveries. From [v0.166.0](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/CHANGELOG.md#L93)
+  GitLab deliveries. From [v0.166.0](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/CHANGELOG.md#L396)
   the value is redacted in printed configuration and compared in constant time. The code does not
   exclude it from header attributes, so `header_attribute_regex` must not match the
   `required_header` key (use `^X-Gitlab-Event$`, not `^X-Gitlab-.*`), or the token is stored.

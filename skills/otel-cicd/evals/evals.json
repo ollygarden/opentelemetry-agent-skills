@@ -47,7 +47,7 @@
         "The pipeline-run span requires `cicd.pipeline.result` (`success`, `failure`, `error`, `timeout`, `cancellation`, `skip`) and sets `error.type` when the result is `failure` or `error`.",
         "Each task span has kind INTERNAL and requires `cicd.pipeline.task.name`, `cicd.pipeline.task.run.id`, `cicd.pipeline.task.run.url.full` and `cicd.pipeline.task.run.result`.",
         "Puts `cicd.pipeline.name` and `cicd.pipeline.run.id` (and the run URL) on the resource rather than as span attributes, for example with a TracerProvider per pipeline run.",
-        "Names the semantic-conventions release it relies on (v1.45.0) and says the CI/CD conventions are Release Candidate there, not Stable."
+        "Names the semantic-conventions release it relies on (v1.46.0) and says the CI/CD conventions are Release Candidate there, not Stable."
       ]
     },
     {

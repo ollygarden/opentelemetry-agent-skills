@@ -1,17 +1,17 @@
 # GitLab receiver (`gitlab`)
 
-Facts for the contrib [`gitlabreceiver`](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/receiver/gitlabreceiver)
-at collector-contrib [v0.166.0](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/CHANGELOG.md).
+Facts for the contrib [`gitlabreceiver`](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.167.0/receiver/gitlabreceiver)
+at collector-contrib [v0.167.0](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/CHANGELOG.md).
 Values hold for the named releases; check the current release before relying on them.
 
 ## Identity
 
-| Fact | Value at v0.166.0 | Source |
+| Fact | Value at v0.167.0 | Source |
 |---|---|---|
-| Component type | `gitlab` | [metadata.yaml](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/gitlabreceiver/metadata.yaml) |
-| Signals and stability | traces only, **no metrics**; alpha in metadata.yaml, but the factory registers traces as development, which is what the Collector reports | metadata.yaml; [factory.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/gitlabreceiver/factory.go) |
-| Distribution | `otelcol-contrib` only | [otelcol-contrib manifest](https://github.com/open-telemetry/opentelemetry-collector-releases/blob/v0.166.0/distributions/otelcol-contrib/manifest.yaml) |
-| Semantic conventions it emits | v1.43.0 (Go `semconv/v1.43.0` import) | [model.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/gitlabreceiver/model.go) |
+| Component type | `gitlab` | [metadata.yaml](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/gitlabreceiver/metadata.yaml) |
+| Signals and stability | traces only, **no metrics**; alpha in metadata.yaml, but the factory registers traces as development, which is what the Collector reports | metadata.yaml; [factory.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/gitlabreceiver/factory.go) |
+| Distribution | `otelcol-contrib` only | [otelcol-contrib manifest](https://github.com/open-telemetry/opentelemetry-collector-releases/blob/v0.167.0/distributions/otelcol-contrib/manifest.yaml) |
+| Semantic conventions it emits | v1.43.0 (Go `semconv/v1.43.0` import) | [model.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/gitlabreceiver/model.go) |
 
 ## Configuration
 
@@ -35,11 +35,11 @@ service:
       exporters: [debug]
 ```
 
-Source: [README configuration](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/gitlabreceiver/README.md#configuration),
-[config.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/gitlabreceiver/config.go).
+Source: [README configuration](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/gitlabreceiver/README.md#configuration),
+[config.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/gitlabreceiver/config.go).
 
 - `secret` is compared for equality with the `X-Gitlab-Token` header (GitLab's webhook secret
-  token); there is no HMAC signature. A mismatch returns 400.
+  token), in constant time from v0.167.0; there is no HMAC signature. A mismatch returns 400.
 - Only POST is accepted. Timeouts default to 500ms, with a 10s maximum.
 - `required_headers` enforces extra headers only when listed (for self-managed GitLab, for example
   `X-Gitlab-Instance`); it cannot override `X-Gitlab-Webhook-UUID`, `X-Gitlab-Event`,
@@ -50,7 +50,7 @@ Source: [README configuration](https://github.com/open-telemetry/opentelemetry-c
 
 GitLab side: add a project or group webhook pointing at the receiver URL, set the secret token,
 and enable **Pipeline events** only. Job events are rejected with 400; job spans come from the
-`builds` listed in the pipeline event ([traces_receiver.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/gitlabreceiver/traces_receiver.go)).
+`builds` listed in the pipeline event ([traces_receiver.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/gitlabreceiver/traces_receiver.go)).
 
 ## Spans
 
@@ -77,11 +77,11 @@ status), `cicd.worker.id` and `cicd.worker.name`. `cicd.pipeline.run.id`,
 Keys the registry does not define: `vcs.repository.visibility`, `vcs.repository.ref.default`,
 `vcs.ref.head.revision.timestamp`, `cicd.pipeline.task.run.environment.name`, `cicd.worker.type`,
 `cicd.worker.tags`, `cicd.worker.shared`, the `gitlab.*` keys, and the `include_user_attributes`
-keys. Source: [traces_event_handling.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/gitlabreceiver/traces_event_handling.go).
+keys. Source: [traces_event_handling.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/gitlabreceiver/traces_event_handling.go).
 
 ## Limitations
 
-From the [README](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/gitlabreceiver/README.md#tracing-limitations):
+From the [README](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/gitlabreceiver/README.md#tracing-limitations):
 
 - The trace ID and pipeline span ID hash the pipeline ID with the pipeline's `finished_at`; stage
   and job span IDs hash their IDs with start times. A running job cannot know `finished_at`, so
