@@ -34,8 +34,8 @@ or `{ enabled: false }` for exclusions. Do not mix `use` with `use_all`.
 ## Find the maintained library
 
 The source of truth is the contrib repository's
-[`instrumentation/`](https://github.com/open-telemetry/opentelemetry-ruby-contrib/tree/opentelemetry-instrumentation-all/v0.102.0/instrumentation)
-directory. At `v0.102.0` it includes categories such as:
+[`instrumentation/`](https://github.com/open-telemetry/opentelemetry-ruby-contrib/tree/opentelemetry-instrumentation-all/v0.103.0/instrumentation)
+directory. At `v0.103.0` it includes categories such as:
 
 | Area | Examples |
 |---|---|
@@ -51,7 +51,7 @@ README and gemspec in the locked release to confirm its target-library range, Ru
 registered constant, options, and emitted semantic-convention mode.
 
 Rails `0.42.0` requires Ruby >= 3.3 and Rails >= 7.1; Rack `0.32.0`, Sinatra `0.31.0`, Sidekiq
-`0.29.0`, Logger `0.5.0`, and the `all` bundle `0.102.0` also require Ruby >= 3.3. Do not transfer
+`0.29.1`, Logger `0.5.0`, and the `all` bundle `0.103.0` also require Ruby >= 3.3. Do not transfer
 these constraints to an older lockfile.
 Anthropic `0.6.0` only propagates context and skips installation for `anthropic` newer than
 `1.78.0` (native OpenTelemetry support from `1.79.0`); see its README.
@@ -81,8 +81,8 @@ During an upgrade, compare the affected gem's changelog and tests, then audit da
 sampling rules, and processors that depend on legacy names. Use `otel-semantic-conventions` for the
 released convention, but use the instrumentation release itself to prove what Ruby actually emits.
 
-Since Net::HTTP `0.30.0`, stable mode records the `http.client.request.duration` histogram when a
-metrics SDK is configured; see [performance.md](performance.md#metrics-cardinality-and-cost) to
+Since Net::HTTP `0.30.0` and HTTP (`http` gem) `0.31.0`, stable mode records the
+`http.client.request.duration` histogram when a metrics SDK is configured; see [performance.md](performance.md#metrics-cardinality-and-cost) to
 change its buckets.
 
 ## Verification

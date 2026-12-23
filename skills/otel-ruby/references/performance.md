@@ -35,20 +35,26 @@ jobs, and callbacks that framework instrumentation does not already cover.
 
 ## Metrics cardinality and cost
 
-The experimental metrics SDK applies cardinality limits (default 2000 per stream in `0.22.0`) and
-supports views. Prefer bounded
+The experimental metrics SDK applies cardinality limits (default 2000 per stream in `0.24.1`;
+a view's `aggregation_cardinality_limit:` wins over the reader's, which since `0.24.0` may be a
+Hash keyed by instrument kind) and supports views. Prefer bounded
 dimensions; use a view to retain only useful attribute keys or drop a noisy instrument. Confirm
-the locked release's limit and overflow behavior before relying on it. In `0.22.0` a view affects
-only streams created after `add_view` (by later instruments or readers), and advisory parameters
-such as `explicit_bucket_boundaries` are ignored, so instruments created during `configure` (e.g.
-Net::HTTP `0.30.0`'s seconds-based `http.client.request.duration`) keep the default buckets on the
-reader `configure` installs. To change them, set `OTEL_METRICS_EXPORTER=none`, add the view, then
-call `add_metric_reader`. Check delta/cumulative temporality against the receiving backend when
+the locked release's limit and overflow behavior before relying on it. Before `0.23.0`, a view's
+`attribute_keys` did not filter, and a view affected only streams created after `add_view`. Since
+`0.23.0`, `attribute_keys` is an allowlist (or `{ included:, excluded: }`), and `add_view` also
+applies to existing instruments, but measurements recorded before it are omitted from export, so
+register views early. A view without an explicit `aggregation:` instance suited to the instrument
+(e.g. only `attribute_keys:` or `aggregation_cardinality_limit:`) drops the matching instrument's
+data in `0.24.1`. Advisory parameters such as `explicit_bucket_boundaries` are still ignored,
+so instruments such as Net::HTTP `0.30.0`'s seconds-based `http.client.request.duration` keep the
+default buckets unless a view sets them. On SDKs older than `0.23.0`, set `OTEL_METRICS_EXPORTER=none`,
+add the view, then call `add_metric_reader`. Check delta/cumulative temporality against the receiving backend when
 changing the OTLP metrics preference. Since `opentelemetry-exporter-otlp-metrics` `0.15.0`,
 `OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION=base2_exponential_bucket_histogram`
 switches the default histogram aggregation; an explicit `default_aggregation:` argument wins.
-Exporter `0.15.0` needs `opentelemetry-metrics-sdk` `0.22.0` or later: its gemspec allows `~> 0.5`,
-but older SDK readers reject `default_aggregation:` with `ArgumentError`.
+Exporter `0.15.0` needs `opentelemetry-metrics-sdk` `0.22.0` or later. Its gemspec allows `~> 0.5`,
+but older SDK readers reject `default_aggregation:` with `ArgumentError`. Exporter `0.15.1`
+declares `~> 0.22`.
 
 ## Attribute and payload bounds
 
@@ -68,6 +74,6 @@ not make sensitive values safe to collect.
 An empty backend query is not proof of zero telemetry. Enable `OTEL_LOG_LEVEL=debug`, inspect SDK
 warnings and processor drop signals, and compare with a disposable local receiver.
 
-Sources: [trace SDK 1.13.1](https://github.com/open-telemetry/opentelemetry-ruby/tree/opentelemetry-sdk/v1.13.1/sdk),
-[metrics SDK 0.22.0](https://github.com/open-telemetry/opentelemetry-ruby/tree/opentelemetry-metrics-sdk/v0.22.0/metrics_sdk), and
-[Ruby API 1.11.1 benchmarks](https://github.com/open-telemetry/opentelemetry-ruby/tree/opentelemetry-api/v1.11.1/api/benchmarks).
+Sources: [trace SDK 1.14.0](https://github.com/open-telemetry/opentelemetry-ruby/tree/opentelemetry-sdk/v1.14.0/sdk),
+[metrics SDK 0.24.1](https://github.com/open-telemetry/opentelemetry-ruby/tree/opentelemetry-metrics-sdk/v0.24.1/metrics_sdk), and
+[Ruby API 1.12.0 benchmarks](https://github.com/open-telemetry/opentelemetry-ruby/tree/opentelemetry-api/v1.12.0/api/benchmarks).

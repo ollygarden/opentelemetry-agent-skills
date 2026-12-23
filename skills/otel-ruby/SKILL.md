@@ -26,9 +26,9 @@ version exists for metrics, logs, semantic conventions, exporters, or contrib in
 Resolve each gem independently with Bundler, inspect its changelog, and keep the resulting
 `Gemfile.lock` change under review.
 
-This skill covers tracing API `1.11.1`, tracing SDK `1.13.1`, trace OTLP
-exporter `0.37.0`; metrics API `0.10.0`, SDK `0.22.0`, OTLP exporter `0.15.0`; logs API `0.7.0`, SDK
-`0.8.1`, OTLP exporter `0.7.0`. The experimental declarative-config gem `opentelemetry-config` `0.2.0`
+This skill covers tracing API `1.12.0`, tracing SDK `1.14.0`, trace OTLP
+exporter `0.37.1`; metrics API `0.10.0`, SDK `0.24.1`, OTLP exporter `0.15.2`; logs API `0.7.0`, SDK
+`0.8.1`, OTLP exporter `0.7.1`. The experimental declarative-config gem `opentelemetry-config` `0.3.0`
 (targets schema `v1.0.0-rc.3`) is owned by the `otel-declarative-config`
 [parsers table](../otel-declarative-config/SKILL.md). This set is not a version-alignment rule; use
 the lookups below for newer releases.
