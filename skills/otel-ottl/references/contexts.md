@@ -1,8 +1,8 @@
 # OTTL Contexts Reference
 
-Context paths and enums for collector-contrib **v0.165.0**. Higher-level contexts are reachable from lower ones (a span statement can read `resource.attributes`); the reverse is not true. Always pick the most specific context for the work — using `datapoint` to set metric-point attributes is much cheaper than walking through `metric.data_points` from the metric context.
+Context paths and enums for collector-contrib **v0.167.0**. Higher-level contexts are reachable from lower ones (a span statement can read `resource.attributes`); the reverse is not true. Always pick the most specific context for the work — using `datapoint` to set metric-point attributes is much cheaper than walking through `metric.data_points` from the metric context.
 
-OTTL's traces, metrics, and logs signals are stable since v0.164.0 (beta before), and profiles are in development in v0.165.0 ([v0.165.0 README](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.165.0/pkg/ottl/README.md)).
+OTTL's traces, metrics, and logs signals are stable since v0.164.0 (beta before), and profiles are in development in v0.167.0 ([v0.167.0 README](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/pkg/ottl/README.md)).
 
 ## Contents
 
@@ -329,7 +329,7 @@ otelcol.client.auth.attributes["subject"]   # auth extension attributes
 otelcol.grpc.metadata["x-tenant-id"][0]     # incoming gRPC metadata value
 ```
 
-Prefer `otelcol.*` paths for routing/filtering conditions. If copying values into telemetry, only copy allowlisted, non-sensitive keys; metadata often includes authorization headers, cookies, or API keys. With routing `error_mode: ignore`, an evaluation error goes to `default_pipelines`; without that fallback it is dropped.
+Prefer `otelcol.*` paths for routing/filtering conditions. In the `filter` processor, a condition that uses only `otelcol.*` paths infers the unsupported `otelcol` context and fails validation (v0.167.0); combine it with a path from the signal's context, such as `log.*`. If copying values into telemetry, only copy allowlisted, non-sensitive keys; metadata often includes authorization headers, cookies, or API keys. With routing `error_mode: ignore`, an evaluation error goes to `default_pipelines`; without that fallback it is dropped.
 
 ## Enums
 
