@@ -100,7 +100,7 @@ span.set_status(Status(StatusCode.ERROR, str(exc)))
 
 After:
 ```python
-from opentelemetry._logs import SeverityNumber, get_logger
+from opentelemetry.logs import SeverityNumber, get_logger
 
 logger = get_logger(__name__)
 logger.emit(
@@ -121,7 +121,7 @@ span.add_event("retry.attempt", attributes={"retry.count": count})
 
 After:
 ```python
-from opentelemetry._logs import get_logger
+from opentelemetry.logs import get_logger
 
 logger = get_logger(__name__)
 logger.emit(
@@ -131,7 +131,7 @@ logger.emit(
 )
 ```
 
-The Python SDK derives exception semantic-convention attributes when `exception=` is provided. If the project already uses stdlib `logging` with `LoggingHandler`, verify how that bridge maps event names before relying on it for `event_name`.
+The Python SDK derives exception semantic-convention attributes when `exception=` is provided. `opentelemetry.logs` is the stable module since 1.46.0; on earlier releases import from the now-deprecated `opentelemetry._logs`. The SDK's `LoggingHandler` was removed in 1.46.0 (stdlib `logging` export now comes from `opentelemetry-instrumentation-logging`); if the project bridges stdlib `logging`, verify how that bridge maps event names before relying on it for `event_name`.
 
 ## Java
 

@@ -5,13 +5,13 @@ description: Migrate OpenTelemetry Span Events (AddEvent, RecordException, and l
 
 # Span Events to Logs Migration
 
-Use this skill to migrate instrumentation from the Span Event API (`AddEvent`, `RecordException`, and language equivalents) to the Logs API, following the accepted [OTEP 4430 deprecation plan](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.62.0/oteps/4430-span-event-api-deprecation-plan.md).
+Use this skill to migrate instrumentation from the Span Event API (`AddEvent`, `RecordException`, and language equivalents) to the Logs API, following the accepted [OTEP 4430 deprecation plan](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.64.0/oteps/4430-span-event-api-deprecation-plan.md).
 
 ## Background
 
 The OpenTelemetry project accepted a plan to deprecate `Span.AddEvent` and `Span.RecordException` in favor of emitting events and exceptions through the Logs API. Span Events as a concept remain valid -- they can be emitted via logs that correlate to the active span, and optionally bridged back into the span proto.
 
-In specification v1.62.0, OTEP 4430 is accepted and `AddEvent`/`RecordException` are not marked Deprecated ([current status](references/deprecation-plan.md#current-status)). Treat existing span-event calls as migration candidates, not invalid code, and check each SDK's own status.
+In specification v1.64.0 (2026-12-17), OTEP 4430 is accepted and `AddEvent`/`RecordException` are not marked Deprecated ([current status](references/deprecation-plan.md#current-status)). Treat existing span-event calls as migration candidates, not invalid code, and check each SDK's own status.
 
 See `references/deprecation-plan.md` for the full context.
 
