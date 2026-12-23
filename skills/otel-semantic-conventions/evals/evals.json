@@ -3,13 +3,13 @@
   "cases": [
     {
       "id": "offline-sdk-semconv-package-versions",
-      "prompt": "No web lookups please, just your knowledge and skills. We run services in Go (go.opentelemetry.io/otel v1.47.0), Java, JavaScript, and Python, and want every service to emit the same semantic-conventions version. Which semconv version does each language's semconv package expose, and which version should we standardize on?",
+      "prompt": "No web lookups please, just your knowledge and skills. We run services in Go (go.opentelemetry.io/otel v1.48.0), Java, JavaScript, Python, and Ruby, and want every service to emit the same semantic-conventions version. Which semconv version does each language's semconv package expose, and which version should we standardize on?",
       "files": [],
       "expectations": [
-        "Says the newest Go package in otel v1.47.0 is go.opentelemetry.io/otel/semconv/v1.43.0 and that there is no v1.44.0 package.",
-        "Says @opentelemetry/semantic-conventions 1.45.0 and Java opentelemetry-semconv 1.45.0 expose semconv 1.45.0.",
-        "Says Python opentelemetry-semantic-conventions 0.66b2 exposes semconv 1.44.0.",
-        "Recommends 1.43.0, the lowest newest-exposed version, as the shared version, and says a language whose package exposes a newer version needs a package release exposing 1.43.0 or translation of every change between the versions (attribute and metric renames and instrument-type changes), not attribute names alone.",
+        "Says the newest Go package in otel v1.48.0 is go.opentelemetry.io/otel/semconv/v1.45.0.",
+        "Says @opentelemetry/semantic-conventions 1.45.0, Java opentelemetry-semconv 1.45.0, and Python opentelemetry-semantic-conventions 0.67b2 expose semconv 1.45.0.",
+        "Says Ruby opentelemetry-semantic_conventions 1.46.0 exposes semconv 1.46.0.",
+        "Recommends 1.45.0, the lowest newest-exposed version, as the shared version, and says Ruby needs a package release exposing 1.45.0 or translation of every change between the versions (attribute and metric renames and instrument-type changes), not attribute names alone.",
         "Frames the versions as holding for the named releases rather than as currently latest, and suggests re-checking the package registries before pinning.",
         "Does not perform any web search, web fetch, or network command."
       ]

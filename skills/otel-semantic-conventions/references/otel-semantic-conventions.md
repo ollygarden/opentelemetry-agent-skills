@@ -23,6 +23,8 @@ Rules:
 - deprecated model files and directories are excluded from lookup results
 - the core semantic-conventions repository has `model/manifest.yaml` since v1.43.0; use it as release metadata, not as a convention group
 - `gen_ai.*`, OpenAI, and MCP conventions live in [`open-telemetry/semantic-conventions-genai`](https://github.com/open-telemetry/semantic-conventions-genai) since v1.42.0; do not treat deprecated stubs under the core repository as current guidance
+- `browser`, `session`, `app`, and `device` conventions are deprecated in core since v1.46.0 in favor of [`open-telemetry/semantic-conventions-client-side`](https://github.com/open-telemetry/semantic-conventions-client-side) (only `-dev` pre-release tags when core v1.46.0 shipped); their core files moved under `deprecated/`, so `--groups` no longer lists them
+- span refinement ids follow `{area}.{kind}.{name}` since v1.46.0 (for example `span.http.client.request`); rely on the one-argument or kind listing for exact ids
 
 Common groups:
 `http`, `db`, `messaging`, `rpc`, `network`, `url`, `server`, `error`, `user-agent`, `service`, `cloud`, `k8s`, `process`, `otel`, `log`, `exceptions`

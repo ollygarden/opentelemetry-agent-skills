@@ -50,3 +50,11 @@ grep -q '^metric[.]rpc[.]grpc[.]client[.]call[.]duration' <<<"$rpc_metrics"
 
 redis_exact=$("${query_v145[@]}" db span.db.redis.client)
 grep -q '^source: .*semantic-conventions/blob/v1[.]45[.]0/model/db/redis[.]yaml#L' <<<"$redis_exact"
+
+query_v146=(env OTEL_SEMCONV_REPO="$repo" OTEL_SEMCONV_TAG=v1.46.0 "$script_dir/query-otel-semantic-conventions.sh")
+
+http_exact=$("${query_v146[@]}" http span.http.client.request)
+grep -q '^source: .*semantic-conventions/blob/v1[.]46[.]0/model/http/spans[.]yaml#L' <<<"$http_exact"
+
+groups_v146=$("${query_v146[@]}" --groups)
+if grep -qx -- '- browser' <<<"$groups_v146"; then exit 1; fi
