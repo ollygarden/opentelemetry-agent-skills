@@ -8,7 +8,8 @@ Backend support moves fast; check the linked docs before relying on the status b
 |---|---|---|
 | Grafana Pyroscope (OSS) | gRPC and HTTP on the HTTP port `4040` | Pyroscope docs call it suitable for development and testing ([docs](https://grafana.com/docs/pyroscope/latest/configure-client/opentelemetry/ebpf-profiler/)). Pyroscope `v2.3.1` serves both routes. |
 | Elastic (EDOT Collector) | `profiling` receiver plus the `elasticsearch` exporter | Preview from Elastic Stack 9.2, behind `service.profilesSupport` ([docs](https://www.elastic.co/docs/reference/edot-collector/config/configure-profiles-collection)). |
-| devfiler | OTLP | Desktop app for development only, not a production backend ([repo](https://github.com/elastic/devfiler)). |
+| devfiler | OTLP | Desktop app for development only, not a production backend, and no longer actively maintained ([repo](https://github.com/elastic/devfiler)). |
+| eprofiler-tui, firepit | OTLP | Lightweight viewers listed in the [profiler README](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/blob/v0.0.202649/README.md#open-source-backends): a terminal flame-graph UI ([repo](https://github.com/rogercoll/eprofiler-tui)) and a receiver with non-persistent storage ([repo](https://github.com/florianl/firepit)). |
 | Datadog Full-Host Profiler | Not documented as accepting upstream OTLP profiles | Preview; a standalone executable built on the OpenTelemetry eBPF profiler that sends through the Datadog Agent ([docs](https://docs.datadoghq.com/profiler/enabling/full_host/)). |
 | Grafana Cloud Profiles | gRPC on the stack's Profiles host, port `443` | Works with the `0.162.0` image. OTLP/HTTP authenticates but rejects the profiler's data; see [Grafana Cloud Profiles](#grafana-cloud-profiles). Not in Grafana Cloud's OTLP gateway docs, which list traces, metrics, and logs only. |
 

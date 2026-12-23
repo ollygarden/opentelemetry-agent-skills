@@ -7,9 +7,9 @@ gh api 'repos/open-telemetry/opentelemetry-collector-releases/contents/distribut
 # then: https://github.com/open-telemetry/opentelemetry-ebpf-profiler/blob/<pin>/collector/config/config_linux.go
 ```
 
-## Keys (ebpf-profiler `v0.0.202640` and `v0.0.202645`; identical on `v0.0.202636` except the translation key)
+## Keys (ebpf-profiler `v0.0.202640` to `v0.0.202649`; identical on `v0.0.202636` except the translation key)
 
-Source of truth: [`collector/config/config_linux.go`](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/blob/v0.0.202645/collector/config/config_linux.go) and defaults in [`collector/factory_linux.go`](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/blob/v0.0.202645/collector/factory_linux.go).
+Source of truth: [`collector/config/config_linux.go`](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/blob/v0.0.202649/collector/config/config_linux.go) and defaults in [`collector/factory_linux.go`](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/blob/v0.0.202649/collector/factory_linux.go). `v0.0.202649` removed the tuning keys `max_grpc_retries` and `max_rpc_msg_size` (now rejected as `invalid keys`) and added `max_concurrent_prog_loads`; the keys below are unchanged.
 
 | Key | Default | Notes |
 |---|---|---|
@@ -29,7 +29,7 @@ Other keys are tuning or debugging knobs; read the source before setting them.
 
 ## What it emits
 
-Resource attributes `process.pid`, `process.executable.name`, `process.executable.path`, and `container.id` for containerized processes; sample attributes `thread.name`, `thread.id`, `cpu.logical_number`. It does not set `service.name`: add it with `k8s_attributes`, the `resource` processor, or backend relabeling.
+Resource attributes `process.pid`, `process.executable.name`, `process.executable.path`, and `container.id` for containerized processes, plus `telemetry.distro.name`/`telemetry.distro.version` from `v0.0.202649`; sample attributes `thread.name`, `thread.id`, `cpu.logical_number`. It does not set `service.name`: add it with `k8s_attributes`, the `resource` processor, or backend relabeling.
 
 ## Off-CPU
 
@@ -39,6 +39,8 @@ Off-CPU needs the `offcpu` extension (`go.opentelemetry.io/ebpf-profiler/probes/
 extensions:
   offcpu:
     threshold: 0.1          # capture probability, (0.0, 1.0]
+    # v0.0.202649+: min_duration (drop shorter waits, default 0s = keep all)
+    # and max_tracked_threads (default 0 = derived from threshold)
 receivers:
   profiling:
     probes: [offcpu]
