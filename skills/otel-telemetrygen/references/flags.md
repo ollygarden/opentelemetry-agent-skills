@@ -1,6 +1,6 @@
 # Telemetrygen Flag Reference
 
-Complete flag reference for `telemetrygen` v0.165.1 (later tags: `collector-verification.md`).
+Complete flag reference for `telemetrygen` v0.167.0 (later tags: `collector-verification.md`).
 
 ## Table of Contents
 
@@ -74,7 +74,11 @@ These apply to all subcommands (`traces`, `metrics`, `logs`).
 key=true                   # Boolean
 key=123                    # Integer
 'key=["val1","val2"]'      # Slice (all elements same type)
+'key={a="x",b={c=1}}'      # Map, may nest maps and slices; single-quote the braces
 ```
+
+Telemetrygen `v0.167.0` accepts the map format; see
+[collector-verification.md](collector-verification.md#preconditions).
 
 ## Trace-Specific Flags
 
@@ -150,7 +154,7 @@ spec:
     spec:
       containers:
       - name: telemetrygen
-        image: ghcr.io/open-telemetry/opentelemetry-collector-contrib/telemetrygen:v0.165.1
+        image: ghcr.io/open-telemetry/opentelemetry-collector-contrib/telemetrygen:v0.167.0
         args:
         - traces
         - --otlp-endpoint=otel-collector.observability:4317
