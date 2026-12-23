@@ -22,12 +22,12 @@ Values hold for the named releases; check the current release before relying on 
 
 | Runtime | Parser | `file_format` | Check before deploying |
 |---|---|---|---|
-| Go | otelconf v0.27.0 | `"1.0-rc.3"` | Makefile schema tag |
-| Java SDK | 1.68.0 | `"1.2"` | `EXPECTED_FILE_FORMAT` |
+| Go | otelconf v0.28.0 | `"1.0-rc.3"` | Makefile schema tag |
+| Java SDK | 1.69.1 | `"1.2"` | `EXPECTED_FILE_FORMAT` |
 | Java agent / Spring starter | 2.34.0 (SDK 1.68.0) | `"1.2"` | embedded SDK version |
-| JS | configuration 0.301.2 | `"1.1"` | `CONFIG_VERSION` |
-| Python | configuration 0.66b2 | `"1.1"` | vendored `schema.json` |
-| Ruby | config 0.2.0 | `"1.0"` (README) | `generated_constants.rb` |
+| JS | sdk-config 0.303.0 | `"1.2"` | `CONFIG_VERSION` |
+| Python | configuration 0.67b2 | `"1.2"` | vendored `schema.json` |
+| Ruby | config 0.3.0 | `"1.0"` (README) | `generated_constants.rb` |
 | .NET | SDK: none; auto-instr. v1.20.0 (experimental) | `"1.0"` (docs) | - |
 
 Newest schema release covered: v1.2.0. For evidence, validation behavior, or one file shared by
@@ -136,10 +136,10 @@ For released implementations, verify the package version before using these exac
 | Runtime | Bootstrap / activation |
 |---|---|
 | Go | `go.opentelemetry.io/contrib/otelconf.NewSDK`; it reads `OTEL_CONFIG_FILE`. The old `OTEL_EXPERIMENTAL_CONFIG_FILE` is rejected, not accepted as an alias. The experimental-types package `otelconf/x` still reads only `OTEL_EXPERIMENTAL_CONFIG_FILE`. |
-| Java | Add `io.opentelemetry:opentelemetry-sdk-extension-declarative-config` and run SDK autoconfigure; `OTEL_CONFIG_FILE` maps to the `otel.config.file` system property, and autoconfigure throws `ConfigurationException` when it is set without that artifact on the classpath. For direct loading, use `DeclarativeConfiguration.parseAndCreate(InputStream)`. |
-| JavaScript (Node.js) | Call the experimental `startNodeSdk()` from `@opentelemetry/sdk-node` (0.301.0+; earlier releases use `startNodeSDK()`, which 0.301.0+ keeps as a deprecated alias and which before 0.218.0 needs an options object, e.g. `startNodeSDK({})`); it selects file configuration whenever `OTEL_CONFIG_FILE` is non-empty and parses it with `@opentelemetry/configuration`'s `parseConfigFile()` (`createConfigFactory()` before 0.301.0). |
+| Java | Add `io.opentelemetry:opentelemetry-sdk-extension-declarative-config` and run SDK autoconfigure; `OTEL_CONFIG_FILE` maps to the `otel.config.file` system property, and autoconfigure throws `ConfigurationException` when it is set without that artifact on the classpath. For direct loading, use `DeclarativeConfiguration.parseAndCreate(InputStream)`; from 1.69.0 the result's `getSdk()` returns `OpenTelemetrySdk` (`ExtendedOpenTelemetrySdk` before). |
+| JavaScript (Node.js) | Call the experimental `startNodeSdk()` from `@opentelemetry/sdk-node` (0.301.0+; earlier releases use `startNodeSDK()`, which 0.301.0+ keeps as a deprecated alias and which before 0.218.0 needs an options object, e.g. `startNodeSDK({})`); it selects file configuration whenever `OTEL_CONFIG_FILE` is non-empty and parses it with `@opentelemetry/sdk-config`'s `parseConfigFile()` (the package is `@opentelemetry/configuration` before 0.302.0 and on the 0.223.x line; the function is `createConfigFactory()` before 0.301.0). |
 | Python | Install the experimental `opentelemetry-configuration` package alongside its matching SDK release. When `OTEL_CONFIG_FILE` is set, the SDK configurator used by `opentelemetry-instrument` calls `load_config_file()` and `configure_sdk()`; those functions are also the direct programmatic entry points. When configuration is enabled, an absent propagator section makes `configure_sdk()` install an empty `CompositePropagator`. |
-| Ruby | Experimental `opentelemetry-config` gem (0.1.0+). The app must call `OpenTelemetry::Config.configure` (reads `OTEL_CONFIG_FILE`) or `configure_from_file(path)`; nothing loads the file automatically. 0.2.0 applies `resource`, `tracer_provider`, `logger_provider` (needs `opentelemetry-logs-sdk` loaded), and `propagator`; `meter_provider` is parsed but ignored. It substitutes `${VAR}`, `${env:VAR}`, `${VAR:-default}`, and `$$` in scalar values, does not validate `file_format`, and does not inherit SDK `OTEL_*` environment-variable defaults. It returns a no-op SDK (leaving existing global state unchanged) for an unset or missing path, a YAML syntax error, an invalid substitution reference, or `disabled: true`; other file or model errors (e.g. a disallowed YAML tag or an alias) raise. |
+| Ruby | Experimental `opentelemetry-config` gem (0.1.0+). The app must call `OpenTelemetry::Config.configure` (reads `OTEL_CONFIG_FILE`) or `configure_from_file(path)`; nothing loads the file automatically. 0.3.0 applies `resource`, `tracer_provider`, `meter_provider` (needs `opentelemetry-metrics-sdk` loaded), `logger_provider` (needs `opentelemetry-logs-sdk` loaded), and `propagator`; before 0.3.0, `meter_provider` is parsed but ignored. It substitutes `${VAR}`, `${env:VAR}`, `${VAR:-default}`, and `$$` in scalar values, does not validate `file_format`, and does not inherit SDK `OTEL_*` environment-variable defaults, except that settings omitted from `meter_provider` fall back to the metrics SDK and exporter defaults, which read `OTEL_*`. It returns a no-op SDK (leaving existing global state unchanged) for an unset or missing path, a YAML syntax error, an invalid substitution reference, or `disabled: true`; other file or model errors (e.g. a disallowed YAML tag or an alias) raise. |
 
 Other languages, agents, and framework starters can expose different or no bootstrap paths. Use the
 language-specific cross-reference below rather than extrapolating this table.
@@ -171,9 +171,9 @@ Rules:
 - Malformed references (e.g. `${1API_KEY}`, `${API_$KEY}`) are invalid and produce a parse error; a well-formed `${VAR}` that is merely unset is not invalid and becomes an empty value
 
 Do not rely on mapping-key, sequence-item, invalid-reference, or type-coercion behavior without a
-target-parser test. The Python parser (`opentelemetry-configuration` 0.66b2)
+target-parser test. The Python parser before 0.67b0 (e.g. `opentelemetry-configuration` 0.66b2)
 leaves `${env:VAR}` and malformed references literal and skips the default for a set-but-empty
-variable; see [otel-python declarative setup](../otel-python/references/declarative-setup.md#yaml-config). For
+variable; 0.67b0 and later follow the baseline. See [otel-python declarative setup](../otel-python/references/declarative-setup.md#yaml-config). For
 runtime-specific exceptions, load the matching language reference below and inspect release-matched
 parser tests. Keep substitutions in scalar values and prefer `${VAR}` for
 portable files; schema validation does not prove substitution behavior.
