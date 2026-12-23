@@ -42,8 +42,10 @@ dimensions; use a view to retain only useful attribute keys or drop a noisy inst
 the locked release's limit and overflow behavior before relying on it. Before `0.23.0`, a view's
 `attribute_keys` did not filter, and a view affected only streams created after `add_view`. Since
 `0.23.0`, `attribute_keys` is an allowlist (or `{ included:, excluded: }`), and `add_view` also
-applies to existing instruments, but measurements recorded before it keep their prior aggregation,
-so register views early. Advisory parameters such as `explicit_bucket_boundaries` are still ignored,
+applies to existing instruments, but measurements recorded before it are omitted from export, so
+register views early. A view without an explicit `aggregation:` instance suited to the instrument
+(e.g. only `attribute_keys:` or `aggregation_cardinality_limit:`) drops the matching instrument's
+data in `0.24.1`. Advisory parameters such as `explicit_bucket_boundaries` are still ignored,
 so instruments such as Net::HTTP `0.30.0`'s seconds-based `http.client.request.duration` keep the
 default buckets unless a view sets them. On SDKs older than `0.23.0`, set `OTEL_METRICS_EXPORTER=none`,
 add the view, then call `add_metric_reader`. Check delta/cumulative temporality against the receiving backend when
