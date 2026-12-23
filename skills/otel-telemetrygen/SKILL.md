@@ -6,7 +6,7 @@ description: Build safe, version-pinned telemetrygen commands for synthetic OTLP
 # Telemetrygen
 
 Generate synthetic OpenTelemetry telemetry with `telemetrygen` from
-[opentelemetry-collector-contrib v0.165.1](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.165.1/cmd/telemetrygen).
+[opentelemetry-collector-contrib v0.167.0](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.167.0/cmd/telemetrygen).
 Upstream metadata marks its traces, metrics, and logs subcommands as alpha.
 
 ## Safety and input gate
@@ -116,12 +116,12 @@ Before finalizing a response, check that:
 ## Installation and container use
 
 Pin the released Go module and a versioned GHCR image; do not substitute the mutable `latest` image.
-The examples pin telemetrygen `v0.165.1` and Collector `0.165.0`; tag availability for those
+The examples pin telemetrygen `v0.167.0` and Collector `0.167.0`; tag availability for those
 releases is in [references/collector-verification.md](references/collector-verification.md):
 
 ```bash
-go install github.com/open-telemetry/opentelemetry-collector-contrib/cmd/telemetrygen@v0.165.1
-docker pull ghcr.io/open-telemetry/opentelemetry-collector-contrib/telemetrygen:v0.165.1
+go install github.com/open-telemetry/opentelemetry-collector-contrib/cmd/telemetrygen@v0.167.0
+docker pull ghcr.io/open-telemetry/opentelemetry-collector-contrib/telemetrygen:v0.167.0
 ```
 
 The version belongs in the installation or image reference, not between the installed
@@ -131,7 +131,7 @@ Run the container with the same flags after the image name:
 
 ```bash
 docker run --rm --network "container:<collector-container-name>" \
-  ghcr.io/open-telemetry/opentelemetry-collector-contrib/telemetrygen:v0.165.1 \
+  ghcr.io/open-telemetry/opentelemetry-collector-contrib/telemetrygen:v0.167.0 \
   traces --otlp-insecure --otlp-endpoint 127.0.0.1:4317 \
   --traces 100 --workers 1 --rate 1
 ```

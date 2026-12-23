@@ -12,18 +12,19 @@ fixture execution, and live execution; report only the levels actually completed
 - Pick a unique container name and a newly created empty output directory. Never reuse `./out` or
   a prior `result.json`; stale output can create a false positive.
 - Pin Collector and telemetrygen to compatible reviewed versions. The examples use Collector
-  `0.165.0` and telemetrygen `v0.165.1`. Telemetrygen `v0.165.1` (Go module and GHCR image) has
-  the same flags as `v0.163.0`; between those tags `cmd/telemetrygen` changes only `go.mod`/`go.sum`
-  and the semconv import (`v1.40.0` to `v1.43.0`), which moves the emitted schema URL to
-  `https://opentelemetry.io/schemas/1.43.0`. Docker Hub has plain
-  `otel/opentelemetry-collector-contrib:0.165.0` but no `0.165.1`: contrib `v0.165.1` is a
-  module-only patch. Values hold for the named releases; check the current release before relying
-  on them. For release pairing, see the `otel-sdk-versions`
+  `0.167.0` and telemetrygen `v0.167.0` (Go module and GHCR image). Flag names and defaults are
+  unchanged from `v0.163.0` through `v0.167.0`. `v0.167.0` adds map values to `--otlp-attributes`
+  and `--telemetry-attributes` and stops generated logs reporting one dropped attribute; semconv
+  stays `v1.43.0` (schema URL `https://opentelemetry.io/schemas/1.43.0`, up from `v1.40.0` in
+  `v0.163.0`). Docker Hub has plain `otel/opentelemetry-collector-contrib:0.167.0`; for the earlier
+  pair, it has `0.165.0` but no `0.165.1`, because contrib `v0.165.1` is a module-only patch. Values
+  hold for the named releases; check the current release before relying on them. For release
+  pairing, see the `otel-sdk-versions`
   [version index](../../otel-sdk-versions/references/generated/otel-version-index.md).
-  Evidence: [Go module](https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/cmd/telemetrygen@v0.165.1),
+  Evidence: [Go module](https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/cmd/telemetrygen@v0.167.0),
   [GHCR image](https://github.com/open-telemetry/opentelemetry-collector-contrib/pkgs/container/opentelemetry-collector-contrib%2Ftelemetrygen),
-  [source comparison](https://github.com/open-telemetry/opentelemetry-collector-contrib/compare/v0.163.0...v0.165.1),
-  [Collector release v0.165.0](https://github.com/open-telemetry/opentelemetry-collector-releases/releases/tag/v0.165.0),
+  [source comparison](https://github.com/open-telemetry/opentelemetry-collector-contrib/compare/v0.163.0...v0.167.0),
+  [Collector release v0.167.0](https://github.com/open-telemetry/opentelemetry-collector-releases/releases/tag/v0.167.0),
   [Docker Hub tags](https://hub.docker.com/r/otel/opentelemetry-collector-contrib/tags).
 
 ## Minimal local pipeline
@@ -132,7 +133,7 @@ started_container_id=$(docker run -d --name "$container_name" \
   --user "$(id -u):$(id -g)" \
   -v "$config_path:/etc/otelcol-contrib/config.yaml:ro" \
   -v "$output_dir:/output" \
-  otel/opentelemetry-collector-contrib:0.165.0 \
+  otel/opentelemetry-collector-contrib:0.167.0 \
   --config=/etc/otelcol-contrib/config.yaml)
 docker_run_status=$?
 [ "$docker_run_status" -eq 0 ] || exit "$docker_run_status"
@@ -164,7 +165,7 @@ fi
 
 set +e
 docker run --rm --network "container:$container_id" \
-  ghcr.io/open-telemetry/opentelemetry-collector-contrib/telemetrygen:v0.165.1 \
+  ghcr.io/open-telemetry/opentelemetry-collector-contrib/telemetrygen:v0.167.0 \
   logs --otlp-insecure --otlp-endpoint 127.0.0.1:4317 \
   --logs 1 --severity-text Info
 telemetrygen_status=$?
