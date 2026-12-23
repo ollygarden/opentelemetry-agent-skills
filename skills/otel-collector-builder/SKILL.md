@@ -84,14 +84,14 @@ Three version streams exist and must be paired:
 
 Values hold for the named releases; check the current release before relying on them. The examples in this skill pin the `v0.167.0` row. The Go version a build needs is the highest `go` directive among the manifest's modules at that tag: OCB and core need Go 1.26.0+, but some contrib `v0.167.0` modules declare newer (`prometheusreceiver` `go 1.26.7`; `resourcedetectionprocessor` and the Datadog components `go 1.26.9`).
 
-| Release (OCB, core) | Core `stable` (providers, `otlpreceiver`) | Contrib `contrib-base` → `stable-base` (`k8sattributesprocessor`) | Prebuilt OCB binary and image |
+| Release (OCB, core) | Core `stable` (providers; `otlpreceiver` from v0.167.0) | Contrib `contrib-base` → `stable-base` (`k8sattributesprocessor`) | Prebuilt OCB binary and image |
 |---|---|---|---|
 | `v0.167.0` | `v1.73.0` (`otlpreceiver` has no `v0.167.0` tag) | `v0.167.0` → `v1.6.0` (`transformprocessor` too; no `v0.167.0` tag) | published as `0.167.0` |
 | `v0.166.0` | `v1.72.0` (`otlpreceiver` still `v0.166.0`) | `v0.166.0` → `v1.5.0` | published as `0.166.0` |
 | `v0.165.0` | `v1.71.0` | `v0.165.0` → `v1.4.0`; patch `v0.165.1` → `v1.4.1` | published as `0.165.0` |
 | `v0.164.0` | `v1.70.0` | `v0.164.1` → `v1.3.1` (not `v0.164.0`; see [troubleshooting](references/troubleshooting.md#version-mismatches)) | published as `0.164.0` |
 
-Evidence at each tag: providers and stable core components in [`cmd/builder/internal/config/default.yaml`](https://github.com/open-telemetry/opentelemetry-collector/blob/cmd/builder/v0.167.0/cmd/builder/internal/config/default.yaml) (authoritative) and core `versions.yaml`; `stable-base` is the `processor/k8sattributesprocessor/v1.x` tag on the contrib release commit (contrib `versions.yaml` can lag); collector-releases manifests; `cmd/builder/go.mod`; Docker Hub.
+Evidence at each tag: providers and stable core components in [`cmd/builder/internal/config/default.yaml`](https://github.com/open-telemetry/opentelemetry-collector/blob/cmd/builder/v0.167.0/cmd/builder/internal/config/default.yaml) (authoritative) and core `versions.yaml`; `stable-base` is the `processor/k8sattributesprocessor/v1.x` tag on the contrib release commit (contrib `versions.yaml` can lag); collector-releases manifests; `cmd/builder/go.mod` and each contrib module's `go.mod` at the contrib tag (Go versions); Docker Hub.
 
 Rules:
 
