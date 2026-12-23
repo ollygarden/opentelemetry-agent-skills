@@ -48,8 +48,9 @@ Declarative config works in Javaagent 2.9.0+ (agent docs still call it experimen
 `otel.config.file`; the `otel.experimental.config.file` alias is gone since Javaagent 2.29.0 (SDK
 1.63.0). Newer agents track newer schemas, so check the accepted range and use the `file_format`
 the embedded SDK's tag-matched parser prefers (avoids compatibility warnings); release fixtures can lag it.
-SDK BOM 1.68.0 and Javaagent/Spring Boot Starter 2.34.0 (embedding SDK 1.68.0) accept `0.4`/`1.*`
-and prefer `"1.2"` (evidence and the per-runtime table:
+SDK BOM 1.69.1 and Javaagent/Spring Boot Starter 2.34.0 (embedding SDK 1.68.0) accept `0.4`/`1.*`
+and prefer `"1.2"` ([SDK v1.69.1 parser](https://github.com/open-telemetry/opentelemetry-java/blob/v1.69.1/sdk-extensions/declarative-config/src/main/java/io/opentelemetry/sdk/autoconfigure/declarativeconfig/OpenTelemetryConfigurationFactory.java);
+evidence and the per-runtime table:
 [`otel-declarative-config` runtime compatibility](../../otel-declarative-config/references/runtime-compatibility.md)).
 Other notes in this file apply to 2.34.0. Keep the embedded SDK distinct from the
 independently released BOM, and infer neither from `main` or the support matrix.
@@ -60,7 +61,8 @@ ignored except agent-only properties (see Key API Facts).
 Without the Javaagent, the same forms work for SDK autoconfigure only with the `-alpha` artifact
 `io.opentelemetry:opentelemetry-sdk-extension-declarative-config` (managed by
 `opentelemetry-bom-alpha`, not `opentelemetry-bom`) on the classpath; otherwise setting the file
-throws `ConfigurationException` (SDK 1.68.0;
+throws `ConfigurationException` (SDK 1.69.1
+[`AutoConfiguredOpenTelemetrySdkBuilder`](https://github.com/open-telemetry/opentelemetry-java/blob/v1.69.1/sdk-extensions/autoconfigure/src/main/java/io/opentelemetry/sdk/autoconfigure/AutoConfiguredOpenTelemetrySdkBuilder.java);
 [record](../../otel-declarative-config/references/runtime-compatibility.md)).
 
 ## YAML Config
@@ -122,7 +124,10 @@ AutoConfiguredOpenTelemetrySdk sdk =
   are deprecated in favor of OTLP configuration and rejected when the v3 preview is enabled.
 - **Declarative-config model builders**: SDK/BOM 1.66.0 renamed the generated declarative-config
   model POJO setters from `with<Prop>` to `set<Prop>` (breaking). Code that builds the config model
-  programmatically must be updated; YAML files are unaffected.
+  programmatically must be updated; YAML files are unaffected. SDK/BOM 1.69.0 changed
+  `DeclarativeConfigResult.getSdk()` to return `OpenTelemetrySdk` instead of
+  `ExtendedOpenTelemetrySdk` (breaking;
+  [v1.69.0 CHANGELOG](https://github.com/open-telemetry/opentelemetry-java/blob/v1.69.0/CHANGELOG.md), #9038).
 - **Agent-only properties**: startup options read before the file cannot be set via declarative
   config: `otel.javaagent.` + `extensions`, `enabled`, `debug`, `logging`,
   `logging.application.logs-buffer-max-records`, `experimental.field-injection.enabled`,
@@ -140,3 +145,5 @@ AutoConfiguredOpenTelemetrySdk sdk =
   to spans with `distribution.spring_starter.thread_details_enabled: true`. This path is
   Starter-only; the Javaagent uses the separate
   `distribution.javaagent.thread_details_enabled` path.
+
+Values hold for the named releases; check the current release before relying on them.
