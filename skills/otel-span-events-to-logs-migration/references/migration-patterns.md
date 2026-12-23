@@ -131,7 +131,7 @@ logger.emit(
 )
 ```
 
-The Python SDK derives exception semantic-convention attributes when `exception=` is provided. `opentelemetry.logs` is the stable module since 1.46.0; on earlier releases import from the now-deprecated `opentelemetry._logs`. The SDK's `LoggingHandler` was removed in 1.46.0 (stdlib `logging` export now comes from `opentelemetry-instrumentation-logging`); if the project bridges stdlib `logging`, verify how that bridge maps event names before relying on it for `event_name`.
+The Python SDK derives exception semantic-convention attributes when `exception=` is provided. For the `opentelemetry.logs` / `opentelemetry._logs` import cutoff, see [language status](deprecation-plan.md#language-status). The SDK's `LoggingHandler` was [removed in 1.46.0](https://github.com/open-telemetry/opentelemetry-python/blob/v1.46.2/CHANGELOG.md#L207-L213) (stdlib `logging` export now comes from `opentelemetry-instrumentation-logging`); if the project bridges stdlib `logging`, verify how that bridge maps event names before relying on it for `event_name`.
 
 ## Java
 

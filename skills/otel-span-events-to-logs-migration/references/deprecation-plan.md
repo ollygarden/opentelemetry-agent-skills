@@ -43,7 +43,7 @@ Stabilize log-based Events. (The `event_name` LogRecord field is part of the sta
 
 ## Current Status
 
-Values hold for the named releases (checked 2026-12-23); check the current release before relying on them. Sources: [proto v1.12.0](https://github.com/open-telemetry/opentelemetry-proto/blob/v1.12.0/opentelemetry/proto/logs/v1/logs.proto), [specification v1.64.0](https://github.com/open-telemetry/opentelemetry-specification/tree/v1.64.0/specification), and [semantic conventions v1.46.0](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/exceptions/exceptions-logs.md).
+Values hold for the named releases; check the current release before relying on them. Sources: [proto v1.12.0](https://github.com/open-telemetry/opentelemetry-proto/blob/v1.12.0/opentelemetry/proto/logs/v1/logs.proto), [specification v1.64.0](https://github.com/open-telemetry/opentelemetry-specification/tree/v1.64.0/specification), and [semantic conventions v1.46.0](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/exceptions/exceptions-logs.md).
 
 - **Proto 1.12.0**: log-based Events are stable; `event_name` is a stable LogRecord field.
 - **Specification 1.64.0**: the Logs API is Stable, including the `event_name` field and the optional `Exception` parameter to Emit, so log-based exception/event emission is specified. The "event to span event bridge" `LogRecordProcessor` is specified in `specification/logs/sdk.md` (Status: Development), with a matching `event_to_span_event_bridge/development` declarative-config key.
