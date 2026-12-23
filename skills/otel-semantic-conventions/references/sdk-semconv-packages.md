@@ -23,12 +23,12 @@ Latest spec release: the `otel-sdk-versions` index if it lists semantic-conventi
 
 Evidence, at each release tag or in the published artifact:
 
-- Go: `semconv/` directories at tag `v1.48.0`; CHANGELOG `1.48.0` adds `semconv/v1.44.0` and `semconv/v1.45.0`.
+- Go: [`semconv/`](https://github.com/open-telemetry/opentelemetry-go/tree/v1.48.0/semconv) directories at tag `v1.48.0`; [CHANGELOG](https://github.com/open-telemetry/opentelemetry-go/blob/v1.48.0/CHANGELOG.md) `1.48.0` adds `semconv/v1.44.0` and `semconv/v1.45.0`.
 - Java: the jar's `SchemaUrls` highest constant is `schemas/1.45.0`.
 - JavaScript: `package.json` `1.45.0` at tag `semconv/v1.45.0`; its CHANGELOG `1.45.0` cites Semantic Conventions v1.45.0.
-- Python: the 0.67b2 wheel's `opentelemetry/semconv/schemas.py` highest member is `V1_45_0`.
-- Ruby: the gem's `semantic_conventions/version.rb` `SPEC_VERSION = '1.46.0'` (tag `opentelemetry-semantic_conventions/v1.46.0`).
-- PHP: `Version.php` at tag `1.46.0` defines `VERSION_1_46_0`.
+- Python: the 0.67b2 wheel's `opentelemetry/semconv/schemas.py` highest member is `V1_45_0` ([source](https://github.com/open-telemetry/opentelemetry-python/blob/v1.46.2/opentelemetry-semantic-conventions/src/opentelemetry/semconv/schemas.py) at tag `v1.46.2`, which releases 0.67b2).
+- Ruby: the gem's [`semantic_conventions/version.rb`](https://github.com/open-telemetry/opentelemetry-ruby/blob/opentelemetry-semantic_conventions/v1.46.0/semantic_conventions/lib/opentelemetry/semantic_conventions/version.rb) `SPEC_VERSION = '1.46.0'` (tag `opentelemetry-semantic_conventions/v1.46.0`).
+- PHP: [`Version.php`](https://github.com/opentelemetry-php/sem-conv/blob/1.46.0/Version.php) at tag `1.46.0` defines `VERSION_1_46_0`.
 - C++: `api/include/opentelemetry/semconv/schema_url.h` at `v1.30.0`.
 - Rust: the crate's `SCHEMA_URL` is `schemas/1.42.0`.
 - .NET: NuGet registration (`listed: false`); dotnet-contrib `src/OpenTelemetry.SemanticConventions/CHANGELOG.md` Unreleased (#5830).
