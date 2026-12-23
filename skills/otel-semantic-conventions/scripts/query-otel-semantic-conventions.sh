@@ -30,7 +30,7 @@ Examples:
   ./scripts/query-otel-semantic-conventions.sh --groups
   ./scripts/query-otel-semantic-conventions.sh http
   ./scripts/query-otel-semantic-conventions.sh http spans
-  ./scripts/query-otel-semantic-conventions.sh http span.http.client
+  ./scripts/query-otel-semantic-conventions.sh http span.http.client.request
   ./scripts/query-otel-semantic-conventions.sh http http.request.method
 EOF
 }

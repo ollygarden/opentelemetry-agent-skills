@@ -19,6 +19,7 @@ Use this skill when you need released semantic convention guidance for naming, a
 - identify the boundary type such as `http`, `db`, `messaging`, `rpc`, or `network`
 - pick one primary group first, then add related groups only when they add needed context
 - for `gen_ai.*`, OpenAI, or MCP conventions, use [`open-telemetry/semantic-conventions-genai`](https://github.com/open-telemetry/semantic-conventions-genai); cite its [`v0.1.0`](https://github.com/open-telemetry/semantic-conventions-genai/blob/v0.1.0/CHANGELOG.md) tag or a newer one (v0.1.0 depends on core v1.45.0; the lookup script does not cover it); the core repository keeps only deprecated GenAI-era stubs after v1.42.0
+- for `browser.*`, `session.*`, `app.*`, or `device.*` conventions, use [`open-telemetry/semantic-conventions-client-side`](https://github.com/open-telemetry/semantic-conventions-client-side); core deprecated them in v1.46.0, and the lookup script does not cover them from that release on
 - see `references/semconv-selection.md`
 - to target a version a language's semconv package actually exposes (works offline), see `references/sdk-semconv-packages.md`
 

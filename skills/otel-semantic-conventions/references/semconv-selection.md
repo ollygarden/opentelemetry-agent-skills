@@ -24,6 +24,7 @@ Pick the closest released semantic convention group before inventing custom keys
 3. Prefer required and recommended attributes before optional ones.
 4. If no released key exists, use a stable custom namespace and keep values bounded.
 5. For `gen_ai.*`, OpenAI, or MCP conventions, use [`open-telemetry/semantic-conventions-genai`](https://github.com/open-telemetry/semantic-conventions-genai); do not use deprecated GenAI-era stubs from the core repository as current guidance.
+6. For `browser.*`, `session.*`, `app.*`, or `device.*` conventions, use [`open-telemetry/semantic-conventions-client-side`](https://github.com/open-telemetry/semantic-conventions-client-side); core deprecated them in v1.46.0.
 
 ## Lookup Workflow
 
@@ -44,4 +45,4 @@ To verify against a local upstream checkout, set `OTEL_SEMCONV_REPO=/path/to/sem
 - Messaging: `messaging`, then maybe `network`, `server`, `error`
 - RPC: `rpc`, then maybe `server`, `network`, `error`
 
-If a domain is not listed by `./scripts/query-otel-semantic-conventions.sh --groups`, treat it as not available in the currently released semantic conventions and use a stable custom namespace.
+If a domain is not listed by `./scripts/query-otel-semantic-conventions.sh --groups`, treat it as not available in the currently released core semantic conventions; check the GenAI and client-side repositories above before using a stable custom namespace.
