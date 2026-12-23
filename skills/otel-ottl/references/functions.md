@@ -1,18 +1,19 @@
 # OTTL Functions Catalog
 
-Editor and converter reference for collector-contrib **v0.165.0**. Editors mutate telemetry; converters return values for use in expressions. See the upstream `pkg/ottl/ottlfuncs/README.md` for the authoritative source; since v0.162 the lambda and other experimental converters are documented in `pkg/ottl/xottl/ottlfuncs/README.md` and `ProfileID` in `pkg/ottl/contexts/xprofile/README.md`.
+Editor and converter reference for collector-contrib **v0.167.0**. Editors mutate telemetry; converters return values for use in expressions. See the upstream `pkg/ottl/ottlfuncs/README.md` for the authoritative source; since v0.162 the lambda and other experimental converters are documented in `pkg/ottl/xottl/ottlfuncs/README.md` and `ProfileID` in `pkg/ottl/contexts/xprofile/README.md`.
 
 ## Feature gates
 
-OTTL feature gates in `pkg/ottl/metadata.yaml` at each tag from v0.162.0 to v0.165.x. Values hold for the named releases; check the current release before relying on them. Component gates (`transform`, `filter`, `routing`) live on the `otel-collector` component pages.
+OTTL feature gates in `pkg/ottl/metadata.yaml` at each tag from v0.162.0 to v0.167.0. Values hold for the named releases; check the current release before relying on them. Component gates (`transform`, `filter`, `routing`) live on the `otel-collector` component pages.
 
 | Gate | Status by release |
 |---|---|
-| `ottl.functions.enableLambda` (lambda converters) | alpha throughout v0.162.0–v0.165.x |
+| `ottl.functions.enableLambda` (lambda converters) | alpha throughout v0.162.0–v0.167.0 |
 | `ottl.set.allowNil` | beta (on) in v0.161; stable v0.162.0–v0.163.0; removed in v0.164.0, so naming it in `--feature-gates` fails startup |
 | `pkg.ottl.functions.enableDynamicSliceArguments` (path/converter slice args of `Concat`, `keep_keys`) | none in v0.162.0 (`Concat` ungated since v0.161); beta (on) since v0.163.0, which also rejects non-list literal slice arguments such as `Concat("a", "-")` at parse time (CHANGELOG) |
 | `pkg.ottl.functions.enableExperimental` (new experimental `xottl` functions, such as `ToValidUTF8`) | alpha since v0.163.0 |
 | `pkg.ottl.enableDynamicMapKeys` (path/converter map-literal keys, such as `{ToUpperCase("k"): "v"}`) | alpha since v0.165.0 (CHANGELOG); upstream metadata gives `from_version: v0.164.0`, but the gate is absent from v0.164.x |
+| `pkg.ottl.otelcol.enableResourcePaths` (read-only `otelcol.telemetry.resource.attributes` and `.schema_url` paths) | alpha since v0.167.0; in v0.167.0 the `transform` and `filter` processors and the `routing` connector still reject these paths during config validation because the component's telemetry resource is not initialized there |
 
 ## Contents
 
@@ -28,7 +29,7 @@ OTTL feature gates in `pkg/ottl/metadata.yaml` at each tag from v0.162.0 to v0.1
 The `transform` processor adds the following functions to the common OTTL
 catalog. They are not generally available in other OTTL-consuming components.
 The contexts and signatures below are pinned to the released
-[v0.165.0 transform processor source](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.165.0/processor/transformprocessor/README.md#supported-functions).
+[v0.167.0 transform processor source](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/processor/transformprocessor/README.md#supported-functions).
 
 | Context | Signature | Behavior and limits |
 |---------|-----------|---------------------|
@@ -51,16 +52,16 @@ The contexts and signatures below are pinned to the released
 | `log` | `ParseCLF(target, format?)` | Parses CLF (`"clf"`, default) or NCSA combined (`"combined"`) text into a map; malformed or empty input errors. |
 | `log` | `ParseELF(target)` | Parses a complete W3C Extended Log Format block into directive metadata, fields, and entries; requires a `#Version` directive and `#Fields` before data. Added in v0.158. |
 | `log` | `ParseLEEF(target)` | Parses LEEF 1.0/2.0 into a map; malformed or empty input errors; attribute values remain strings. |
-| `span` | `set_semconv_span_name(semconv_version, original_span_name_attribute?)` | Derives low-cardinality HTTP, RPC, messaging, or database span names. v0.162 through v0.165 accept semantic-convention versions 1.37.0 through 1.43.0 ([v0.165.0 README](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.165.0/processor/transformprocessor/README.md#set_semconv_span_name)); unrelated spans are unchanged. |
+| `span` | `set_semconv_span_name(semconv_version, original_span_name_attribute?)` | Derives low-cardinality HTTP, RPC, messaging, or database span names. v0.162 through v0.166 accept semantic-convention versions 1.37.0 through 1.43.0; v0.167 accepts 1.37.0 through 1.45.0 and reads `messaging.system.name` only for 1.45.0 or later ([v0.167.0 README](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/processor/transformprocessor/README.md#set_semconv_span_name)); unrelated spans are unchanged. |
 
 For full behavior, examples, and edge cases, follow the tag-pinned
-[metrics](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.165.0/processor/transformprocessor/README.md#convert_sum_to_gauge),
-[logs](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.165.0/processor/transformprocessor/README.md#parsecef), and
-[traces](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.165.0/processor/transformprocessor/README.md#set_semconv_span_name)
+[metrics](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/processor/transformprocessor/README.md#convert_sum_to_gauge),
+[logs](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/processor/transformprocessor/README.md#parsecef), and
+[traces](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/processor/transformprocessor/README.md#set_semconv_span_name)
 function sections. The registrations that constrain the contexts are also tag-pinned:
-[metric/datapoint](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.165.0/processor/transformprocessor/internal/metrics/functions.go),
-[log](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.165.0/processor/transformprocessor/internal/logs/functions.go), and
-[span](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.165.0/processor/transformprocessor/internal/traces/functions.go).
+[metric/datapoint](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/processor/transformprocessor/internal/metrics/functions.go),
+[log](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/processor/transformprocessor/internal/logs/functions.go), and
+[span](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/processor/transformprocessor/internal/traces/functions.go).
 
 ## Editors (data manipulation)
 
@@ -334,9 +335,9 @@ Named capture groups required — unnamed groups are not surfaced as map keys.
 ### `ExtractGrokPatterns` (v0.130+)
 ```ottl
 ExtractGrokPatterns(log.body, "%{IP:client_ip} %{WORD:method} %{URIPATHPARAM:path}")
-ExtractGrokPatterns(log.body, "%{URI}", true)                         # named only
+ExtractGrokPatterns(log.body, "%{URI:url}", true)                     # named only; needs a named capture
 ExtractGrokPatterns(log.body, "%{MYPATTERN}", true,
-                   ["MYPATTERN=%{IP}:%{INT}"])                         # custom defs
+                   ["MYPATTERN=%{IP:client_ip}:%{INT:client_port}"])   # custom defs
 ```
 
 Built-in pattern library covers HTTP, syslog, paths, IPs, dates, etc. Cheaper than expressing the same thing as a raw regex.
@@ -346,7 +347,7 @@ Built-in pattern library covers HTTP, syslog, paths, IPs, dates, etc. Cheaper th
 ## Data parsing
 
 ```ottl
-ParseJSON(s)                                  # JSON string -> map | list
+ParseJSON(s, parse_ints?)                     # JSON string -> map | list; numbers are float64 unless parse_ints = true (v0.167+) keeps int64-range integer literals as int64
 ParseCSV(s, headers, delimiter?, headerDelim?, mode?)
 ParseKeyValue(s, kv_delim?, pair_delim?)      # ParseKeyValue("a=1&b=2", "=", "&")
 ParseXML(s) / ParseSimplifiedXML(s)
