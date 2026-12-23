@@ -42,7 +42,9 @@ the registry itself remains an internal API and is not an npm subpath export. Do
 internal source path, and do not claim this correlation for the separate opentelemetry-js Fetch/XHR
 packages. Since 0.14.0 the Document Load span shares its context the same way: the Navigation
 Timing event, and Resource Timing events for resources that loaded within the document load window
-with no matching Fetch/XHR span, carry the `documentLoad` span context.
+with no matching Fetch/XHR span, carry the `documentLoad` span context. During page load the enable
+order does not matter; when enabling after load, enable Document Load first, because Navigation
+Timing emits as soon as it is enabled.
 
 ## Event-based instrumentations (`@opentelemetry/browser-instrumentation`)
 
@@ -277,7 +279,7 @@ The server must list `traceparent` (and `tracestate`/`baggage` if used) in
 
 | Goal | Enable |
 |---|---|
-| Page performance | Web Vitals, Navigation Timing, Resource Timing, Long Animation Frame (span: document-load; the long-task span package is deprecated) |
+| Page performance | Web Vitals, Navigation Timing, Resource Timing, Long Animation Frame (0.12.0+; API unavailable in Firefox and Safari) (span: document-load; the long-task span package is deprecated) |
 | User journeys / analytics | Navigation, User Action |
 | Error tracking | Errors, Console (`error`/`warn` only) |
 | Frontend↔backend tracing | fetch + XHR span instrumentation with CORS propagation |

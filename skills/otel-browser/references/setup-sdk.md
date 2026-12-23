@@ -276,8 +276,9 @@ session is restored before telemetry is created.
 > batch OTLP export processor after the supplied processors whenever `exportConfig.url` is set,
 > including when `processors` is non-empty. Only construct and include an export processor yourself
 > when you intentionally omit `exportConfig`. With the combined `startBrowserSdk`, the same holds
-> per signal block: a block that sets `processors` but no `exportConfig.url` exports nothing (the
-> root `exportConfig` carries no URL).
+> per signal block: a block that sets `processors` but no `exportConfig.url` gets no default OTLP
+> exporter (the root `exportConfig` carries no URL), so it exports only through an export processor
+> you supplied.
 
 `session.*` follows the
 [session semantic conventions](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/general/session.md);
