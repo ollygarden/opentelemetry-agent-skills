@@ -1,7 +1,7 @@
 # GitHub receiver (`github`)
 
-Facts for the contrib [`githubreceiver`](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/receiver/githubreceiver)
-at collector-contrib [v0.166.0](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/CHANGELOG.md).
+Facts for the contrib [`githubreceiver`](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.167.0/receiver/githubreceiver)
+at collector-contrib [v0.167.0](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/CHANGELOG.md).
 Values hold for the named releases; check the current release before relying on them.
 
 - [Identity](#identity)
@@ -12,17 +12,17 @@ Values hold for the named releases; check the current release before relying on 
 
 ## Identity
 
-| Fact | Value at v0.166.0 | Source |
+| Fact | Value at v0.167.0 | Source |
 |---|---|---|
-| Component type | `github` | [metadata.yaml](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/githubreceiver/metadata.yaml) |
+| Component type | `github` | [metadata.yaml](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/githubreceiver/metadata.yaml) |
 | Signals and stability | traces alpha (since v0.151.0), metrics alpha | same |
-| Distribution | `otelcol-contrib` only; not in `otelcol`, `otelcol-k8s` or `otelcol-otlp` | [otelcol-contrib manifest](https://github.com/open-telemetry/opentelemetry-collector-releases/blob/v0.166.0/distributions/otelcol-contrib/manifest.yaml) |
+| Distribution | `otelcol-contrib` only; not in `otelcol`, `otelcol-k8s` or `otelcol-otlp` | [otelcol-contrib manifest](https://github.com/open-telemetry/opentelemetry-collector-releases/blob/v0.167.0/distributions/otelcol-contrib/manifest.yaml) |
 | Semantic conventions it emits | v1.43.0 (`sem_conv_version`) | metadata.yaml |
 
 ## Traces from webhooks
 
 ```yaml
-# github receiver: otelcol-contrib only; traces and metrics alpha at v0.166.0
+# github receiver: otelcol-contrib only; traces and metrics alpha at v0.167.0
 receivers:
   github:
     webhook:
@@ -52,9 +52,9 @@ service:
       exporters: [debug]
 ```
 
-Source: [README configuration](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/githubreceiver/README.md#receiver-configuration),
-[config.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/githubreceiver/config.go),
-[factory.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/githubreceiver/factory.go).
+Source: [README configuration](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/githubreceiver/README.md#receiver-configuration),
+[config.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/githubreceiver/config.go),
+[factory.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/githubreceiver/factory.go).
 The upstream README's `scraper/<name>` example keys are invalid: the only scraper key is `scraper`.
 
 - `secret` validates `X-Hub-Signature-256` (SHA-1 `X-Hub-Signature` as fallback). Without a
@@ -75,12 +75,12 @@ GitHub side: the README documents a GitHub App subscribed to **Workflow runs** a
 (`workflow_run`, `workflow_job`), with the receiver URL and the shared secret. Deliveries must use
 JSON or form content.
 
-Event handling ([trace_receiver.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/githubreceiver/trace_receiver.go)):
+Event handling ([trace_receiver.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/githubreceiver/trace_receiver.go)):
 `workflow_run` and `workflow_job` produce spans only when `status` is `completed` (others return
 204); `ping` returns 200; any other event returns 400. If `workflow_run` is not subscribed, job
 spans point at a root span that never arrives.
 
-Span structure ([trace_event_handling.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/githubreceiver/trace_event_handling.go)):
+Span structure ([trace_event_handling.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/githubreceiver/trace_event_handling.go)):
 
 | Span | Built from | Kind | Name | Time range |
 |---|---|---|---|---|
@@ -104,7 +104,7 @@ property `service_name`, the repository name, then `unknown_service`. Values are
 ## Joining in-job telemetry to the receiver's trace
 
 Trace and span IDs are derived deterministically, so a step can compute its own parent without an
-API call ([README](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/githubreceiver/README.md#traces---getting-started)).
+API call ([README](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/githubreceiver/README.md#traces---getting-started)).
 With the feature gate `receiver.githubreceiver.UseCheckRunID` (beta, enabled by default since
 v0.151.0):
 
@@ -166,9 +166,9 @@ service:
       exporters: [debug]
 ```
 
-Source: [README](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/githubreceiver/README.md),
-[scraper factory](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/githubreceiver/internal/scraper/githubscraper/factory.go),
-[scraper README](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/githubreceiver/internal/scraper/githubscraper/README.md).
+Source: [README](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/githubreceiver/README.md),
+[scraper factory](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/githubreceiver/internal/scraper/githubscraper/factory.go),
+[scraper README](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/githubreceiver/internal/scraper/githubscraper/README.md).
 
 - `github_org` is required at scrape time; config validation does not check it.
 - `search_query` defaults to `org:<github_org> archived:false` (or `user:` for a user account).
@@ -198,17 +198,17 @@ Source: [README](https://github.com/open-telemetry/opentelemetry-collector-contr
 | `vcs.repository.count` | `{repository}` | on |
 | `vcs.contributor.count` | `{contributor}` | **off** |
 
-Source: [documentation.md](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/githubreceiver/documentation.md).
+Source: [documentation.md](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/githubreceiver/documentation.md).
 All are gauges, each marked development in the receiver's per-metric metadata. Branch metrics skip the default branch
 and branches without changes. The metric resource carries `vcs.provider.name` and `vcs.owner.name`
 but no `service.name`.
 
 ## Attribute differences from semantic conventions
 
-Source: [model.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/githubreceiver/model.go).
+Source: [model.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/githubreceiver/model.go).
 `model.go` marks these keys subject to change, and the README records an earlier rename, so recheck
 them when upgrading. Queries written against the conventions
-([semantic-conventions.md](semantic-conventions.md), which also compares v1.43.0 with v1.45.0)
+([semantic-conventions.md](semantic-conventions.md), which also compares v1.43.0 with v1.46.0)
 miss these:
 
 | Data | Receiver emits | Semantic conventions |
