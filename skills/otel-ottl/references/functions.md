@@ -13,7 +13,7 @@ OTTL feature gates in `pkg/ottl/metadata.yaml` at each tag from v0.162.0 to v0.1
 | `pkg.ottl.functions.enableDynamicSliceArguments` (path/converter slice args of `Concat`, `keep_keys`) | none in v0.162.0 (`Concat` ungated since v0.161); beta (on) since v0.163.0, which also rejects non-list literal slice arguments such as `Concat("a", "-")` at parse time (CHANGELOG) |
 | `pkg.ottl.functions.enableExperimental` (new experimental `xottl` functions, such as `ToValidUTF8`) | alpha since v0.163.0 |
 | `pkg.ottl.enableDynamicMapKeys` (path/converter map-literal keys, such as `{ToUpperCase("k"): "v"}`) | alpha since v0.165.0 (CHANGELOG); upstream metadata gives `from_version: v0.164.0`, but the gate is absent from v0.164.x |
-| `pkg.ottl.otelcol.enableResourcePaths` (read-only `otelcol.telemetry.resource.attributes` and `.schema_url` paths) | alpha since v0.167.0; in v0.167.0 the `transform` processor and `routing` connector still reject these paths during config validation because the component's telemetry resource is not initialized there |
+| `pkg.ottl.otelcol.enableResourcePaths` (read-only `otelcol.telemetry.resource.attributes` and `.schema_url` paths) | alpha since v0.167.0; in v0.167.0 the `transform` and `filter` processors and the `routing` connector still reject these paths during config validation because the component's telemetry resource is not initialized there |
 
 ## Contents
 

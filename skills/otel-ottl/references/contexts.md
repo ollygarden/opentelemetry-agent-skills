@@ -329,7 +329,7 @@ otelcol.client.auth.attributes["subject"]   # auth extension attributes
 otelcol.grpc.metadata["x-tenant-id"][0]     # incoming gRPC metadata value
 ```
 
-Prefer `otelcol.*` paths for routing/filtering conditions. In the `filter` processor, a condition that uses only `otelcol.*` paths infers the unsupported `otelcol` context and fails validation (v0.167.0); combine it with a path from the signal's context, such as `log.*`. If copying values into telemetry, only copy allowlisted, non-sensitive keys; metadata often includes authorization headers, cookies, or API keys. With routing `error_mode: ignore`, an evaluation error goes to `default_pipelines`; without that fallback it is dropped.
+Prefer `otelcol.*` paths for routing/filtering conditions. In the `filter` processor, when the context is inferred, a condition that uses only `otelcol.*` paths infers the unsupported `otelcol` context and fails validation (v0.167.0); set an explicit context in an advanced group (for example `context: log`) or combine it with a path from the signal's context, such as `log.*`. If copying values into telemetry, only copy allowlisted, non-sensitive keys; metadata often includes authorization headers, cookies, or API keys. With routing `error_mode: ignore`, an evaluation error goes to `default_pipelines`; without that fallback it is dropped.
 
 ## Enums
 
