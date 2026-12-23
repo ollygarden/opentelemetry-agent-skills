@@ -35,8 +35,8 @@ excludes: []      # go.mod exclude directives
 
 | Key | Default | Purpose |
 |-----|---------|---------|
-| `module` | `go.opentelemetry.io/collector/cmd/builder` | Go module path of the generated distribution. Set it to your own path (`github.com/myorg/otelcol-custom`). |
-| `name` | empty | Binary name. Set it explicitly for a usable custom manifest. |
+| `module` | `go.opentelemetry.io/collector/cmd/builder` | Go module path of the generated distribution. Set it to your own path (`github.com/myorg/otelcol-custom`). Since v0.166.0 an invalid module path fails with `invalid dist.module`. |
+| `name` | empty | Binary name. Set it explicitly for a usable custom manifest. Since v0.166.0 it must be a plain file name: `.`, `..`, `/`, `\` or control characters fail with `invalid dist.name, it must be a plain file name`. |
 | `description` | empty | Shown in the `components` build information. |
 | `output_path` | temporary `otelcol-distribution*` directory | Where sources and the binary are written. Set an explicit project-relative or absolute path for persistent output. |
 | `version` | empty | Your distribution's version, shown in `--version`. Independent of the Collector version. |
@@ -61,7 +61,7 @@ receivers:
     path: ../myreceiver                          # optional: local dir; emits a replace directive
 ```
 
-- `gomod` is required; version needs the `v` prefix.
+- `gomod` is required; version needs the `v` prefix. Since v0.166.0 OCB validates the module spec up front: `gomod` must be a valid module path plus at most one version, `import` a valid import path, and `name` a valid Go identifier, or the build fails with `invalid gomod specification for module`, `invalid import path for module`, or `invalid name for module`.
 - `import` defaults to the `gomod` path — needed only when the factory package lives in a subpackage of the module.
 - `path` makes OCB build against a local checkout instead of downloading; the `gomod` version is still required syntactically.
 
@@ -71,14 +71,14 @@ Providers implement config URI schemes. The built binary can only load config th
 
 ```yaml
 providers:
-  - gomod: go.opentelemetry.io/collector/confmap/provider/fileprovider v1.71.0   # file: and bare paths
-  - gomod: go.opentelemetry.io/collector/confmap/provider/envprovider v1.71.0    # env: (${env:VAR})
-  - gomod: go.opentelemetry.io/collector/confmap/provider/httpprovider v1.71.0   # http://
-  - gomod: go.opentelemetry.io/collector/confmap/provider/httpsprovider v1.71.0  # https://
-  - gomod: go.opentelemetry.io/collector/confmap/provider/yamlprovider v1.71.0   # yaml: (inline YAML)
+  - gomod: go.opentelemetry.io/collector/confmap/provider/fileprovider v1.73.0   # file: and bare paths
+  - gomod: go.opentelemetry.io/collector/confmap/provider/envprovider v1.73.0    # env: (${env:VAR})
+  - gomod: go.opentelemetry.io/collector/confmap/provider/httpprovider v1.73.0   # http://
+  - gomod: go.opentelemetry.io/collector/confmap/provider/httpsprovider v1.73.0  # https://
+  - gomod: go.opentelemetry.io/collector/confmap/provider/yamlprovider v1.73.0   # yaml: (inline YAML)
 ```
 
-Providers version on the stable `v1.y.0` stream. Examples in this file pin the `v0.165.0` row of the release pairings in SKILL.md's version-alignment section.
+Providers version on the stable `v1.y.0` stream. Examples in this file pin the `v0.167.0` row of the release pairings in SKILL.md's version-alignment section.
 
 **Default behavior:** when `providers:` is omitted, OCB includes all five providers above at its built-in stable version (the manifest is unmarshaled over a default config that pre-populates them). Setting `providers:` **replaces** the whole default set. With the default `conf_resolver`, `envprovider` is required even when the config has no environment references; omitting it fails with `DefaultScheme not found in providers list`. A common explicit base is `fileprovider` + `envprovider`.
 
@@ -99,7 +99,7 @@ Advanced, single module (not a list). Overrides the collector's internal-telemet
 
 ```yaml
 telemetry:
-  gomod: go.opentelemetry.io/collector/service v0.165.0
+  gomod: go.opentelemetry.io/collector/service v0.167.0
   import: go.opentelemetry.io/collector/service/telemetry/otelconftelemetry
 ```
 
@@ -142,29 +142,28 @@ dist:
   version: 2.1.0
 
 receivers:
-  - gomod: go.opentelemetry.io/collector/receiver/otlpreceiver v0.165.0
-  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/prometheusreceiver v0.165.0
+  - gomod: go.opentelemetry.io/collector/receiver/otlpreceiver v1.73.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/prometheusreceiver v0.167.0
 
 processors:
-  - gomod: go.opentelemetry.io/collector/processor/batchprocessor v0.165.0
-  - gomod: go.opentelemetry.io/collector/processor/memorylimiterprocessor v0.165.0
-  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/processor/transformprocessor v0.165.0
+  - gomod: go.opentelemetry.io/collector/processor/memorylimiterprocessor v0.167.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/processor/transformprocessor v1.6.0
 
 exporters:
-  - gomod: go.opentelemetry.io/collector/exporter/otlpexporter v0.165.0
-  - gomod: go.opentelemetry.io/collector/exporter/debugexporter v0.165.0
+  - gomod: go.opentelemetry.io/collector/exporter/otlpexporter v0.167.0
+  - gomod: go.opentelemetry.io/collector/exporter/debugexporter v0.167.0
 
 extensions:
-  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/extension/healthcheckv2extension v0.165.0
-  - gomod: go.opentelemetry.io/collector/extension/zpagesextension v0.165.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/extension/healthcheckv2extension v0.167.0
+  - gomod: go.opentelemetry.io/collector/extension/zpagesextension v0.167.0
 
 connectors:
-  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/connector/spanmetricsconnector v0.165.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/connector/spanmetricsconnector v0.167.0
 
 providers:
-  - gomod: go.opentelemetry.io/collector/confmap/provider/fileprovider v1.71.0
-  - gomod: go.opentelemetry.io/collector/confmap/provider/envprovider v1.71.0
-  - gomod: go.opentelemetry.io/collector/confmap/provider/httpsprovider v1.71.0
+  - gomod: go.opentelemetry.io/collector/confmap/provider/fileprovider v1.73.0
+  - gomod: go.opentelemetry.io/collector/confmap/provider/envprovider v1.73.0
+  - gomod: go.opentelemetry.io/collector/confmap/provider/httpsprovider v1.73.0
 
 replaces:
   - github.com/acme/private-exporter => ../private-exporter

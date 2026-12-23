@@ -19,8 +19,8 @@ Symptoms: `go mod tidy` errors during the "get modules" step, `mismatch in go.mo
 Fix: align core, contrib, and provider versions per the [version alignment rules](../SKILL.md#version-alignment). Common mistakes:
 
 - One component pinned at an older `v0.x.0` than the rest — Go resolves the highest requested version and the manifest no longer matches reality.
-- Writing a stable contrib module (e.g. `k8sattributesprocessor`) at `v0.x.0` past its v1 move — no such tag exists; use its `v1.x` version.
-- Version written without the `v` prefix (`0.165.0`) — module query fails outright.
+- Writing a stable module at `v0.x.0` past its v1 move — no such tag exists; use its `v1.x` version. Contrib: `k8sattributesprocessor`, and `transformprocessor` since v0.167.0. Core: `otlpreceiver` since v0.167.0, which fails with `unknown revision receiver/otlpreceiver/v0.167.0`.
+- Version written without the `v` prefix (`0.167.0`) — module query fails outright.
 - `unknown revision pkg/ottl/v1.2.0`: contrib `v0.164.0` modules require a `stable-base` version that was never tagged; use the contrib patch instead ([release pairings](../SKILL.md#release-pairings)).
 - OCB binary older than the component versions in the manifest — upgrade OCB first; the generated templates encode assumptions about the core APIs of the matching release.
 
