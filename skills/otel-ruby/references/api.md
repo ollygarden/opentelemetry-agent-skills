@@ -58,8 +58,8 @@ duration.record(elapsed, attributes: { 'quote.result' => 'accepted' })
 ```
 
 Keep metric attributes bounded. Use views to drop or allowlist attributes when third-party
-instrumentation would otherwise create excessive cardinality; register them before the streams they
-target ([performance.md](performance.md#metrics-cardinality-and-cost)). Check the locked metrics SDK
+instrumentation would otherwise create excessive cardinality (view `attribute_keys` filters only
+since metrics SDK `0.23.0`; see [performance.md](performance.md#metrics-cardinality-and-cost)). Check the locked metrics SDK
 README for supported instruments, views, exemplars, and temporality because the API is experimental.
 
 ## Experimental logs and the Logger bridge
@@ -80,6 +80,6 @@ The core repository ships `opentelemetry-test-helpers`,
 For integration tests, send to a disposable local OTLP receiver and verify the whole path. Never
 point a test at a production endpoint.
 
-Sources: [Ruby API 1.11.1](https://github.com/open-telemetry/opentelemetry-ruby/tree/opentelemetry-api/v1.11.1/api),
+Sources: [Ruby API 1.12.0](https://github.com/open-telemetry/opentelemetry-ruby/tree/opentelemetry-api/v1.12.0/api),
 [metrics API 0.10.0](https://github.com/open-telemetry/opentelemetry-ruby/tree/opentelemetry-metrics-api/v0.10.0/metrics_api), and
 [logs SDK 0.8.1 examples](https://github.com/open-telemetry/opentelemetry-ruby/tree/opentelemetry-logs-sdk/v0.8.1/examples/logs_sdk).
