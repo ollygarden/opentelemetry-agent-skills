@@ -15,7 +15,9 @@ OTEL_SEMCONV_TAG=v1.46.0 ./scripts/query-otel-semantic-conventions.sh vcs metric
 The `github` and `gitlab` receivers import v1.43.0, which defines the same `cicd` and `vcs`
 attributes, spans and metrics as v1.46.0
 ([v1.43.0 model](https://github.com/open-telemetry/semantic-conventions/tree/v1.43.0/model/cicd)),
-but both receivers emit keys and types that differ from these tables
+except that v1.46.0 renamed the span group IDs `span.cicd.pipeline.run.server` to
+`span.cicd.server.pipeline.run` and `span.cicd.pipeline.task.internal` to `span.cicd.pipeline.task`
+(look up the IDs of the release you query), but both receivers emit keys and types that differ from these tables
 ([github-receiver.md](github-receiver.md#attribute-differences-from-semantic-conventions),
 [gitlab-receiver.md](gitlab-receiver.md#spans)).
 

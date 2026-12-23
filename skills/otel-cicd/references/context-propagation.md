@@ -37,7 +37,7 @@ tracks support per language.
 
 | Language | Package and API | Status | First release |
 |---|---|---|---|
-| Go | `go.opentelemetry.io/contrib/propagators/envcar`, `&envcar.Carrier{}` (pointer receivers; set `SetEnvFunc` to inject) | experimental module; at v0.73.0 its go.mod requires Go 1.26 | v0.67.0 ([`otel-go`](../../otel-go/references/instrumentation-libraries.md#propagators)); core `go.opentelemetry.io/otel` has no env carrier |
+| Go | `go.opentelemetry.io/contrib/propagators/envcar`, `&envcar.Carrier{}` (pointer receivers; set `SetEnvFunc` to inject) | experimental module; at v0.73.0 its [go.mod](https://github.com/open-telemetry/opentelemetry-go-contrib/blob/propagators/envcar/v0.73.0/propagators/envcar/go.mod) requires Go 1.26 | v0.67.0 ([`otel-go`](../../otel-go/references/instrumentation-libraries.md#propagators)); core `go.opentelemetry.io/otel` has no env carrier |
 | Java | `io.opentelemetry:opentelemetry-api-incubator`, `io.opentelemetry.api.incubator.propagation.EnvironmentGetter` / `EnvironmentSetter` | incubating (alpha) | [v1.60.0](https://github.com/open-telemetry/opentelemetry-java/releases/tag/v1.60.0); normalization changed in v1.61.0 |
 | Python | `opentelemetry-api`, `opentelemetry.propagators._envcarrier.EnvironmentGetter` / `EnvironmentSetter` | private module | [v1.40.0](https://github.com/open-telemetry/opentelemetry-python/releases/tag/v1.40.0); `get` takes the environment mapping as its first argument from v1.44.0 ([`otel-python`](../../otel-python/references/breaking-changes.md)) |
 | JavaScript | `@opentelemetry/propagator-env-carrier`, `EnvironmentGetter` / `EnvironmentSetter` | experimental (0.x) | [0.220.0](https://github.com/open-telemetry/opentelemetry-js/releases/tag/experimental/v0.220.0) |
