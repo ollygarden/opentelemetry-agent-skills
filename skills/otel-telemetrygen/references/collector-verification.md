@@ -12,12 +12,16 @@ fixture execution, and live execution; report only the levels actually completed
 - Pick a unique container name and a newly created empty output directory. Never reuse `./out` or
   a prior `result.json`; stale output can create a false positive.
 - Pin Collector and telemetrygen to compatible reviewed versions. The examples use Collector
-  `0.167.0` and telemetrygen `v0.167.0` (Go module and GHCR image). Flag names and defaults are
-  unchanged from `v0.163.0` through `v0.167.0`. `v0.167.0` adds map values to `--otlp-attributes`
-  and `--telemetry-attributes` and stops generated logs reporting one dropped attribute; semconv
-  stays `v1.43.0` (schema URL `https://opentelemetry.io/schemas/1.43.0`, up from `v1.40.0` in
-  `v0.163.0`). Docker Hub has plain `otel/opentelemetry-collector-contrib:0.167.0`; for the earlier
-  pair, it has `0.165.0` but no `0.165.1`, because contrib `v0.165.1` is a module-only patch. Values
+  `0.167.0` and telemetrygen `v0.167.0` (Go module and GHCR image). Telemetrygen `v0.167.0` has
+  the flag names and defaults in [flags.md](flags.md), uses semconv `v1.43.0` (schema URL
+  `https://opentelemetry.io/schemas/1.43.0`), and reports no dropped attributes on generated logs.
+  Telemetrygen `v0.167.0` accepts map values, which may nest maps and slices, in
+  `--otlp-attributes` and `--telemetry-attributes`
+  ([parser](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/cmd/telemetrygen/internal/config/config.go)).
+  Docker Hub has plain `otel/opentelemetry-collector-contrib:0.167.0`; for the earlier
+  pair, it has `0.165.0` but no `0.165.1`, because contrib `v0.165.1` is a module-only patch.
+  Telemetrygen `v0.165.1` has the same flag names and defaults as `v0.163.0`
+  ([source comparison](https://github.com/open-telemetry/opentelemetry-collector-contrib/compare/v0.163.0...v0.165.1)). Values
   hold for the named releases; check the current release before relying on them. For release
   pairing, see the `otel-sdk-versions`
   [version index](../../otel-sdk-versions/references/generated/otel-version-index.md).
