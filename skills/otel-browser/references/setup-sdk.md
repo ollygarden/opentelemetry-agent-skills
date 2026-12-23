@@ -13,15 +13,15 @@ experimental Browser SDK and are outside this RUM setup.
 - [Connecting frontend to backend traces](#connecting-frontend-to-backend-traces)
 - [Validation levels](#validation-levels)
 
-> **Releases:** `@opentelemetry/browser-sdk` 0.9.1 and
-> `@opentelemetry/browser-instrumentation` 0.12.1, with the `@opentelemetry/browser-api` 0.2.1
+> **Releases:** `@opentelemetry/browser-sdk` 0.11.0 and
+> `@opentelemetry/browser-instrumentation` 0.15.0, with the `@opentelemetry/browser-api` 0.4.0
 > contract package; the browser-sdk 0.7.0 / 0.9.0 and browser-instrumentation 0.10.0 / 0.12.0 tags
-> have no npm release. `@opentelemetry/sdk-trace-web` 2.12.1 is the 2.x final, on dist-tag
+> have no npm release. `@opentelemetry/sdk-trace-web` 2.12.2 is the latest 2.x, on dist-tag
 > `latest-2`; npm `latest` names the deprecated 2.12.0. Values hold for the named releases; check
 > the current release before relying on them.
-> Evidence: [browser-sdk-v0.9.1](https://github.com/open-telemetry/opentelemetry-browser/releases/tag/browser-sdk-v0.9.1),
-> [browser-instrumentation-v0.12.1](https://github.com/open-telemetry/opentelemetry-browser/releases/tag/browser-instrumentation-v0.12.1),
-> [opentelemetry-js v2.12.1](https://github.com/open-telemetry/opentelemetry-js/releases/tag/v2.12.1) (sdk-trace-web).
+> Evidence: [browser-sdk-v0.11.0](https://github.com/open-telemetry/opentelemetry-browser/releases/tag/browser-sdk-v0.11.0),
+> [browser-instrumentation-v0.15.0](https://github.com/open-telemetry/opentelemetry-browser/releases/tag/browser-instrumentation-v0.15.0),
+> [opentelemetry-js v2.12.2](https://github.com/open-telemetry/opentelemetry-js/releases/tag/v2.12.2) (sdk-trace-web).
 >
 > Approach A wires the stable 3.x tracing and Logs SDKs directly
 > ([enabling instrumentations](#register-the-instrumentations)); Approach B uses the experimental
@@ -55,9 +55,11 @@ experimental.
 
 ### Dependencies
 
-> `@opentelemetry/browser-sdk` 0.9.1 and `@opentelemetry/browser-instrumentation` 0.12.1 need the
-> opentelemetry-js 3.x line: `@opentelemetry/api` `>=1.10.0 <1.11.0`,
-> `sdk-trace`/`sdk-logs`/`resources` ^3.1.1, and OTLP exporters ^0.301.2. The 2.x line ends at
+> `@opentelemetry/browser-sdk` 0.11.0 and `@opentelemetry/browser-instrumentation` 0.15.0 need the
+> opentelemetry-js 3.x line: `@opentelemetry/api` `>=1.10.0 <1.11.0`; browser-sdk also depends on
+> `sdk-trace`/`sdk-logs`/`resources` ^3.1.2 and OTLP exporters ^0.302.0. Each OTLP exporter release
+> pins the exact `sdk-*`/`core`/`resources` release it was built with (0.303.0 pins 3.2.0), so
+> install them as a matched pair. The 2.x line ends at
 > browser-sdk 0.8.0 / browser-instrumentation 0.11.0 (`api` ^1.9.1, `api-logs` ^0.223.0): pair them
 > with `sdk-trace-web` 2.12.x (needs `@opentelemetry/api` <1.10.0) and
 > `api-logs`/`sdk-logs`/exporters 0.223.x. Unpinned installs mix the two lines; the example below
@@ -67,26 +69,26 @@ experimental.
 > `@opentelemetry/api` / `sdk-*` / `instrumentation` ranges match your line.
 > `instrumentation-fetch` / `instrumentation-xml-http-request` are deprecated in their READMEs (not
 > on npm) in favor of the `browser-instrumentation` Fetch/XHR subpaths, whose telemetry differs; see
-> the [browser migration guide](https://github.com/open-telemetry/opentelemetry-browser/blob/browser-sdk-v0.9.1/docs/migration-guide.md).
+> the [browser migration guide](https://github.com/open-telemetry/opentelemetry-browser/blob/browser-sdk-v0.11.0/docs/migration-guide.md).
 > To move from 2.x, follow the
-> [3.x migration guide](https://github.com/open-telemetry/opentelemetry-js/blob/v3.1.1/doc/3.x/migration-guide.md), section "`@opentelemetry/sdk-trace-web` (package removed)".
+> [3.x migration guide](https://github.com/open-telemetry/opentelemetry-js/blob/v3.2.0/doc/3.x/migration-guide.md), section "`@opentelemetry/sdk-trace-web` (package removed)".
 > The 3.x packages resolve platform code through `#platform` subpath imports; the bundler must
 > support them (for example webpack 5.54+, Jest 29.4+, Parcel with package exports enabled).
 
 ```bash
 # Tracing (stable 3.x line)
 npm install --save-exact @opentelemetry/api@1.10 \
-  @opentelemetry/sdk-trace@3 \
-  @opentelemetry/core@3 \
-  @opentelemetry/context-zone@3 \
-  @opentelemetry/exporter-trace-otlp-http@0.301 \
-  @opentelemetry/resources@3 \
+  @opentelemetry/sdk-trace@3.2 \
+  @opentelemetry/core@3.2 \
+  @opentelemetry/context-zone@3.2 \
+  @opentelemetry/exporter-trace-otlp-http@0.303 \
+  @opentelemetry/resources@3.2 \
   @opentelemetry/semantic-conventions@1
 
 # Events (the Logs API is part of @opentelemetry/api 1.10) and browser instrumentations
-npm install --save-exact @opentelemetry/sdk-logs@3 \
-  @opentelemetry/exporter-logs-otlp-http@0.301 \
-  @opentelemetry/browser-instrumentation@0.12
+npm install --save-exact @opentelemetry/sdk-logs@3.2 \
+  @opentelemetry/exporter-logs-otlp-http@0.303 \
+  @opentelemetry/browser-instrumentation@0.15
 ```
 
 ### Tracer provider (spans)
@@ -203,7 +205,7 @@ does:
 - Treat "no error in the console" as **not** proof of capture: a silently inactive instrumentation
   produces neither errors nor telemetry. For browser-instrumentation instances, `isEnabled()` is
   `false` after a failed init (missing browser API, unusable provider); the reason is logged only
-  through `diag`.
+  through `diag`, and a missing browser API only at `DEBUG` level (browser-api 0.3.0+).
 
 ## Approach B — Browser SDK (experimental)
 
@@ -218,7 +220,8 @@ import { quickStartBrowserSdk } from '@opentelemetry/browser-sdk';
 const sdk = quickStartBrowserSdk({
   serviceName: 'my-web-app',
   serviceVersion: '1.0',
-  exportUrl: 'https://collector.example.com', // required
+  // Required (0.11.0+; was `exportUrl`). Sends to <base>/v1/logs and <base>/v1/traces.
+  exportBaseUrl: 'https://collector.example.com',
 });
 ```
 
@@ -230,18 +233,23 @@ passed to one SDK; the SDK enables them with its providers and propagator and di
 `shutdown()`). `enabled: false` defers that, e.g. until consent; call `sdk.enable()` /
 `sdk.disable()` later. Providers and exporters run either way.
 
-`startBrowserSdk` exposes full control (`resourceAttributes`, `exportConfig`,
-`batchProcessorConfig`, `setGlobals`, per-signal `logs` / `traces` blocks with
-`spanLimits`/`logRecordLimits`, `contextManager`, `propagators`, and `sampler`), and
-`await sdk.shutdown()` flushes and stops. An invalid export URL makes it return a no-op SDK with
-`invalidConfig: true`. Since 0.3.0, traces install the SDK's synchronous default
+`startBrowserSdk` exposes full control (`resourceAttributes`, root `exportConfig.headers`,
+`batchProcessorConfig`, `setGlobals`, per-signal `logs` / `traces` blocks with their own
+`exportConfig`, `spanLimits`/`logRecordLimits`, `contextManager`, `propagators`, and `sampler`), and
+`await sdk.shutdown()` flushes and stops. Only the signal blocks you pass start, and at least one is
+required. An invalid export URL, no signal block, or a signal block with neither
+`exportConfig.url` nor `processors` (unless `logLevel` is `DEBUG` or louder) makes it return a
+no-op SDK with `invalidConfig: true`. Since 0.3.0, traces install the SDK's synchronous default
 context manager plus W3C Trace Context and Baggage propagators when none are supplied (unless
 `setGlobals: false`, which leaves globals and the context manager to another SDK on the page). This
 default manager preserves context only within `context.with`; supply a context manager appropriate to
-the application when context must cross asynchronous boundaries. Its root `exportConfig.url`
-defaults to `http://localhost:4318`; that URL's path, like `quickStartBrowserSdk`'s `exportUrl`, is
-**replaced** by `/v1/logs` / `/v1/traces`, so set full per-signal URLs to keep a path prefix. Keep
-exact compatible pins and re-check package metadata, release notes, and source after upgrades.
+the application when context must cross asynchronous boundaries. Since 0.11.0 the root
+`exportConfig` takes only `headers` (a signal's header of the same name, in any case, wins), and
+each signal's `exportConfig.url` is a full URL used as is (e.g.
+`https://collector.example.com/v1/traces`); there is no root URL or `localhost` default.
+`quickStartBrowserSdk`'s `exportBaseUrl` **appends** `v1/logs` / `v1/traces` to the base path,
+keeping any path prefix and query. Keep exact compatible pins and re-check package metadata,
+release notes, and source after upgrades.
 
 ### Per-signal SDKs (tree-shaking)
 
@@ -267,12 +275,14 @@ session is restored before telemetry is created.
 > the session processor in `processors` and keep `exportConfig.url` configured. The SDK appends its
 > batch OTLP export processor after the supplied processors whenever `exportConfig.url` is set,
 > including when `processors` is non-empty. Only construct and include an export processor yourself
-> when you intentionally omit `exportConfig`. With the combined `startBrowserSdk`, a signal block
-> that sets `processors` does **not** inherit the root `exportConfig`; also set that signal's own
-> `exportConfig`, or the signal exports nothing.
+> when you intentionally omit `exportConfig`. With the combined `startBrowserSdk`, the same holds
+> per signal block: a block that sets `processors` but no `exportConfig.url` exports nothing (the
+> root `exportConfig` carries no URL).
 
 `session.*` follows the
-[session semantic conventions](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/general/session.md).
+[session semantic conventions](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/general/session.md);
+v1.46.0 deprecates them in core in favor of the pre-release `semantic-conventions-client-side`
+registry.
 
 ## Connecting frontend to backend traces
 

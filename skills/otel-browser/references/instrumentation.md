@@ -1,6 +1,6 @@
 # Browser instrumentation catalog
 
-Covers `@opentelemetry/browser-instrumentation` 0.8.1 through 0.12.1; later additions are marked
+Covers `@opentelemetry/browser-instrumentation` 0.8.1 through 0.15.0; later additions are marked
 inline with their version (versions in [setup-sdk.md](setup-sdk.md)).
 
 ## Contents
@@ -40,7 +40,9 @@ span context internally, and Resource Timing consumes matching context automatic
 correlation by using the 0.8.0 consolidated Fetch/XHR subpath exports together with Resource Timing;
 the registry itself remains an internal API and is not an npm subpath export. Do not import its
 internal source path, and do not claim this correlation for the separate opentelemetry-js Fetch/XHR
-packages.
+packages. Since 0.14.0 the Document Load span shares its context the same way: the Navigation
+Timing event, and Resource Timing events for resources that loaded within the document load window
+with no matching Fetch/XHR span, carry the `documentLoad` span context.
 
 ## Event-based instrumentations (`@opentelemetry/browser-instrumentation`)
 
@@ -83,8 +85,8 @@ Captured attributes include `url.full`, `browser.navigation.same_document` (fals
 true = SPA route change), `browser.navigation.hash_change`, and `browser.navigation.type`
 (`push`/`replace`/`reload`/`traverse`). Without `sanitizeUrl`, `url.full` is the unmodified
 document URL. The README imports a `defaultSanitizeUrl` helper, but no public subpath export
-provides it through 0.12.1 (no such entry in the
-[0.12.1 `package.json` exports](https://github.com/open-telemetry/opentelemetry-browser/blob/browser-instrumentation-v0.12.1/packages/instrumentation/package.json)
+provides it through 0.15.0 (no such entry in the
+[0.15.0 `package.json` exports](https://github.com/open-telemetry/opentelemetry-browser/blob/browser-instrumentation-v0.15.0/packages/instrumentation/package.json)
 or the `experimental/navigation` typings); write your own sanitizer (strip `user:password@`
 credentials, tokens, and sensitive query params) rather than importing it.
 
@@ -133,20 +135,26 @@ Semantic conventions v1.45.0 defines the released
 `browser.web_vital.name`, `.value`, `.delta`, and `.id` log attributes. The `.rating` and
 `.navigation_type` attributes are recommended.
 
-`@opentelemetry/browser-instrumentation` 0.8.1 through 0.12.1 matches that released shape. Since
+Semantic conventions v1.46.0 deprecates the core `browser` conventions, including this event, in
+favor of the pre-release `semantic-conventions-client-side` registry.
+
+`@opentelemetry/browser-instrumentation` 0.8.1 through 0.15.0 matches that released shape. Since
 0.11.0 it also adds `browser.web_vital.navigation_id` when the browser exposes one and, with
-`reportSoftNavs`, `browser.web_vital.navigation_url`; neither is in the released convention. Its
-record body is unset unless `includeRawAttribution` is enabled, which adds JSON-stringified
-attribution details outside the semantic-convention fields. For hand-written reporting, put the
-web-vital fields in attributes, not the record body.
+`reportSoftNavs`, `browser.web_vital.navigation_url`; neither is in the released convention. Since
+0.13.0, `includeAttribution` adds `browser.web_vital.inp.*` attributes to INP events; upstream marks
+these names as experimental proposals that are not in any convention and may change in a minor
+release. Its record body is unset unless `includeRawAttribution` is enabled, which adds
+JSON-stringified attribution details outside the semantic-convention fields. For hand-written
+reporting, put the web-vital fields in attributes, not the record body.
 
 | Option | Type | Default | Description |
 |---|---|---|---|
-| `includeRawAttribution` | `boolean` | `false` | Set the record body to the JSON-stringified `web-vitals` attribution object (which element/event caused the metric). |
+| `includeAttribution` | `boolean` | `false` | (0.13.0+) Add selected INP attribution as `browser.web_vital.inp.*` attributes (interaction target selector, input/processing/presentation delays, longest script); independent of `includeRawAttribution`. |
+| `includeRawAttribution` | `boolean` | `false` | Set the record body to the JSON-stringified `web-vitals` attribution object (which element/event caused the metric); since 0.13.0, INP script URLs in it go through `sanitizeUrl`. |
 | `applyCustomLogRecordData` | `(logRecord) => void` | — | **Deprecated (0.11.0+)**: mutate the record before emit. |
 | `reportAllChanges` | `boolean` | `false` | (0.9.0+) Passed to `web-vitals`; CLS, INP, and LCP are reported on every change (FCP/TTFB unaffected), with `delta` carrying the change since the previous report. `web-vitals` recommends it for debugging, not production; raises event volume. |
 | `reportSoftNavs` | `boolean` | `false` | (0.11.0+) Report metrics again after each SPA soft navigation (CLS/INP restart from zero; no TTFB); adds `browser.web_vital.navigation_url`. Chromium 151+ only; other browsers ignore it. |
-| `sanitizeUrl` | `(url: string) => string` | — | (0.11.0+) Applied to `browser.web_vital.navigation_url` before it is recorded. Without it, `reportSoftNavs` records the raw URL; set one that strips credentials, tokens, and sensitive query params. |
+| `sanitizeUrl` | `(url: string) => string` | — | (0.11.0+) Applied to `browser.web_vital.navigation_url` and (0.13.0+) INP script URLs before they are recorded. Without it, INP script URLs get the internal default redaction but `reportSoftNavs` records the raw navigation URL; set one that strips credentials, tokens, and sensitive query params. |
 
 INP and CLS finalize near the end of the page lifecycle — they depend on the SDK flushing on
 `pagehide`/`visibilitychange`.
@@ -167,10 +175,12 @@ new ConsoleInstrumentation({ logMethods: ['error', 'warn'] });
 ### Errors (`exception`)
 
 An `exception` event for every uncaught error (`window` `error`) and unhandled promise rejection
-(`unhandledrejection`), reusing the existing `exception` event. Records carry `exception.type`,
-`exception.message`, `exception.stacktrace` (type/stacktrace omitted for non-`Error` throws).
-When an `ErrorEvent` has no error object but has a non-empty message (as can happen for cross-origin
-scripts), the message is still emitted; rejections with a null/undefined reason are dropped.
+(`unhandledrejection`), reusing the existing `exception` event. Records carry `exception.message`,
+plus `exception.type` / `exception.stacktrace` only when the thrown value's `name` / `stack` is a
+string. Since 0.13.0, a value that is not an `Error` or an object with a string `message` is
+recorded as `String(value)`. When an `ErrorEvent` has no error object but has a non-empty message
+(as can happen for cross-origin scripts), the message is still emitted; rejections with a
+null/undefined reason are dropped.
 `applyCustomAttributes` can add fields (e.g. an app-level severity). Failures while extracting or
 emitting an exception are contained and reported through SDK diagnostics rather than escaping the
 global error handler.
@@ -200,8 +210,10 @@ bounded and non-PII.
 
 These produce **spans**. The auto bundle contains the classic fetch, XHR, document-load, and
 user-interaction instrumentations; per the [SKILL.md gate](../SKILL.md#browser-specific-gates), do
-not also enable their browser-instrumentation replacements. The other packages below must be
-installed separately:
+not also enable their browser-instrumentation replacements. Since 0.71.1,
+`auto-instrumentations-web` is deprecated in its README (not on npm) in favor of the
+`@opentelemetry/browser-instrumentation` subpaths, whose telemetry differs. The other packages below
+must be installed separately:
 
 ```typescript
 import { registerInstrumentations } from '@opentelemetry/instrumentation';
@@ -218,27 +230,29 @@ registerInstrumentations({
 |---|---|---|
 | `@opentelemetry/browser-instrumentation/experimental/fetch` | browser | Experimental consolidated Fetch spans; correlates matching Resource Timing events. |
 | `@opentelemetry/browser-instrumentation/experimental/xhr` | browser | Experimental consolidated XHR spans; correlates matching Resource Timing events. |
-| `@opentelemetry/browser-instrumentation/experimental/document-load` | browser | (0.12.0+) One `documentLoad` span (`fetchStart` → `loadEventEnd`, new trace, credentials/sensitive query values redacted in `url.full`); no child fetch/resource spans — detailed timings come from the Navigation/Resource Timing events. |
+| `@opentelemetry/browser-instrumentation/experimental/document-load` | browser | (0.12.0+) One `documentLoad` span (`fetchStart` → `loadEventEnd`, credentials/sensitive query values redacted in `url.full`); a new trace unless (0.13.0+) the server writes its context into `<meta name="traceparent">` / `tracestate` (or the configured propagator's fields), which the span then joins as a child. No child fetch/resource spans — detailed timings come from the Navigation/Resource Timing events. |
 | `instrumentation-fetch` | js | Spans for `fetch()`; injects `traceparent` (configure `propagateTraceHeaderCorsUrls`). Deprecated in its README (not on npm); see [setup-sdk.md](setup-sdk.md#dependencies). |
 | `instrumentation-xml-http-request` | js | Spans for `XMLHttpRequest`; same propagation knobs. Deprecated in its README (not on npm); see [setup-sdk.md](setup-sdk.md#dependencies). |
 | `instrumentation-document-load` | js-contrib | Spans for document load + navigation/resource timing (span flavor). |
-| `instrumentation-user-interaction` | js-contrib | Spans for user interactions (clicks) with their async causal tree. |
-| `instrumentation-long-task` | js-contrib | Spans for [Long Tasks](https://developer.mozilla.org/docs/Web/API/Long_Tasks_API) (>50 ms main-thread blocks). |
+| `instrumentation-user-interaction` | js-contrib | Spans for user interactions (clicks) with their async causal tree. Deprecated in its README (0.70.1+, not on npm) in favor of the event-based User Action instrumentation. |
+| `instrumentation-long-task` | js-contrib | Spans for [Long Tasks](https://developer.mozilla.org/docs/Web/API/Long_Tasks_API) (>50 ms main-thread blocks). Deprecated in its README (0.70.1+, not on npm) in favor of the event-based `experimental/long-animation-frame` (browser-instrumentation 0.12.0+). |
 | `plugin-react-load` | js-contrib | React mount/load spans; **deprecated** on npm (final 0.54.0) and removed from js-contrib — do not adopt. |
 
 The js-contrib `instrumentation-browser-navigation` and `instrumentation-web-exception` packages
 are separately installed, event-based alternatives to the consolidated Navigation and Errors
-instrumentations above; they are not span instrumentations or part of the auto bundle.
+instrumentations above; they are not span instrumentations or part of the auto bundle. Both are
+deprecated in their READMEs (not on npm) in favor of those consolidated instrumentations
+(`instrumentation-browser-navigation` since 0.20.1, `instrumentation-web-exception` since 0.20.0).
 
-`instrumentation-fetch` / `instrumentation-xml-http-request` (0.222.0 through 0.223.2 and 0.300.0
-through 0.301.2) and js-contrib `instrumentation-document-load` (0.67.0 through 0.70.1) emit only
+`instrumentation-fetch` / `instrumentation-xml-http-request` (0.222.0 through 0.223.3 and 0.300.0
+through 0.303.0) and js-contrib `instrumentation-document-load` (0.67.0 through 0.72.0) emit only
 the stable HTTP semantic conventions: they have no `semconvStabilityOptIn` option and emit none of
 the legacy attributes (`http.method`, `http.url`, `http.status_code`, …); query
 `http.request.method`, `url.full`, `http.response.status_code`. From fetch/XHR 0.223.2 / 0.301.2,
 `instrumentation-browser-navigation` 0.19.0, `instrumentation-document-load` 0.70.1 and
 `instrumentation-user-interaction` 0.69.1, `url.full` redacts `user:password@` and
 the semantic-convention signed-URL query keys (e.g. `sig`, `X-Amz-Signature`), not application
-tokens. The browser-instrumentation Fetch/XHR (0.12.1) record the raw `url.full` unless you pass
+tokens. The browser-instrumentation Fetch/XHR (through 0.15.0) record the raw `url.full` unless you pass
 `sanitizeUrl`.
 
 ### fetch / XHR cross-origin propagation
@@ -263,7 +277,7 @@ The server must list `traceparent` (and `tracestate`/`baggage` if used) in
 
 | Goal | Enable |
 |---|---|
-| Page performance | Web Vitals, Navigation Timing, Resource Timing (span: document-load, long-task) |
+| Page performance | Web Vitals, Navigation Timing, Resource Timing, Long Animation Frame (span: document-load; the long-task span package is deprecated) |
 | User journeys / analytics | Navigation, User Action |
 | Error tracking | Errors, Console (`error`/`warn` only) |
 | Frontend↔backend tracing | fetch + XHR span instrumentation with CORS propagation |

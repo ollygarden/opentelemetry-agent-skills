@@ -5,7 +5,7 @@ description: OpenTelemetry browser/RUM mechanics for SPAs and MPAs. Use for “b
 
 # OpenTelemetry in the Browser (RUM)
 
-> **Stability (browser-sdk 0.9.1, browser-instrumentation 0.12.1):** the JS API,
+> **Stability (browser-sdk 0.11.0, browser-instrumentation 0.15.0):** the JS API,
 > `@opentelemetry/sdk-trace` (which replaced `sdk-trace-web` in opentelemetry-js 3.0.0) and
 > `@opentelemetry/context-zone` are stable. The Browser SDK and browser instrumentations are
 > experimental 0.x packages on the 3.x line. Pin one release line with exact compatible versions
@@ -61,11 +61,13 @@ The general JS `MeterProvider` supports browser builds, but is outside this RUM 
 Prefer a catalog instrumentation, then verify its released event/body/attribute shape with the
 `otel-semantic-conventions` skill or the primary semantic-conventions page. Experimental output can
 lag a merged convention; [`references/instrumentation.md`](references/instrumentation.md) records
-known mismatches. If no convention exists, use bounded, low-cardinality custom names rather than
+known mismatches. Semantic conventions v1.46.0 deprecates the core `browser` and `session`
+conventions in favor of `open-telemetry/semantic-conventions-client-side`, which has only
+pre-releases so far. If no convention exists, use bounded, low-cardinality custom names rather than
 guessing a released-looking name.
 
 The package map for that release is the upstream
-[`opentelemetry-browser` Browser Packages table at `browser-instrumentation-v0.12.1`](https://github.com/open-telemetry/opentelemetry-browser/tree/browser-instrumentation-v0.12.1#browser-packages).
+[`opentelemetry-browser` Browser Packages table at `browser-instrumentation-v0.15.0`](https://github.com/open-telemetry/opentelemetry-browser/tree/browser-instrumentation-v0.15.0#browser-packages).
 For current versions, select the matching release tag as described below.
 Use [`references/instrumentation.md`](references/instrumentation.md) for task routing instead of
 copying volatile package inventories.
@@ -90,7 +92,7 @@ Fetch current versions and status before answering version-sensitive questions.
 | Latest `@opentelemetry/browser-instrumentation` | `npm view @opentelemetry/browser-instrumentation version` |
 | Latest `@opentelemetry/browser-sdk` (0.x, published) | `npm view @opentelemetry/browser-sdk version` |
 | Latest `@opentelemetry/sdk-trace-web` (2.x only; removed in 3.0.0; npm `latest` stays on a deprecated release, read `latest-2`) | `npm view @opentelemetry/sdk-trace-web dist-tags` |
-| Latest `@opentelemetry/auto-instrumentations-web` | `npm view @opentelemetry/auto-instrumentations-web version` |
+| Latest `@opentelemetry/auto-instrumentations-web` (deprecated in its README, not on npm) | `npm view @opentelemetry/auto-instrumentations-web version` |
 | Authoritative browser package map | Match the release tag, then read its repository `README.md#browser-packages` |
 | `browser-instrumentation` README / config | Match the `browser-instrumentation-v*` release tag, then read `packages/instrumentation/README.md` |
 | Migrating from `opentelemetry-js` / js-contrib browser packages | Match the release tag, then read `docs/migration-guide.md` |
