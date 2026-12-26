@@ -218,9 +218,13 @@ import { quickStartBrowserSdk } from '@opentelemetry/browser-sdk';
 const sdk = quickStartBrowserSdk({
   serviceName: 'my-web-app',
   serviceVersion: '1.0',
-  exportUrl: 'https://collector.example.com', // required
+  exportBaseUrl: 'https://collector.example.com', // required (browser-sdk 0.11.0)
 });
 ```
+
+`@opentelemetry/browser-sdk` 0.11.0 takes `exportBaseUrl` and appends `/v1/logs` / `/v1/traces` to
+its path, keeping any path prefix and query; 0.9.1 takes `exportUrl` instead
+([browser-sdk-v0.11.0](https://github.com/open-telemetry/opentelemetry-browser/blob/browser-sdk-v0.11.0/packages/sdk/README.md)).
 
 Keep authentication at the Collector or edge; do not put backend credentials in browser-held
 `exportHeaders`.
@@ -238,10 +242,13 @@ passed to one SDK; the SDK enables them with its providers and propagator and di
 context manager plus W3C Trace Context and Baggage propagators when none are supplied (unless
 `setGlobals: false`, which leaves globals and the context manager to another SDK on the page). This
 default manager preserves context only within `context.with`; supply a context manager appropriate to
-the application when context must cross asynchronous boundaries. Its root `exportConfig.url`
-defaults to `http://localhost:4318`; that URL's path, like `quickStartBrowserSdk`'s `exportUrl`, is
-**replaced** by `/v1/logs` / `/v1/traces`, so set full per-signal URLs to keep a path prefix. Keep
-exact compatible pins and re-check package metadata, release notes, and source after upgrades.
+the application when context must cross asynchronous boundaries. In browser-sdk 0.11.0 the root
+`exportConfig` takes only `headers`: set each signal's full URL in `logs.exportConfig.url` /
+`traces.exportConfig.url`, or that signal's `processors`, or the SDK does not start (unless
+`logLevel` is `DEBUG` or louder). In 0.9.1 the root `exportConfig.url` defaults to
+`http://localhost:4318` and its path, like `exportUrl`'s, is **replaced** by `/v1/logs` /
+`/v1/traces`. Keep exact compatible pins and re-check package metadata, release notes, and source
+after upgrades.
 
 ### Per-signal SDKs (tree-shaking)
 
