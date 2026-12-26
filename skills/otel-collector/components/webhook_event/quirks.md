@@ -8,7 +8,7 @@ Rejected requests are logged only at `debug` level, with `http_status_code` (obs
 
 ## No response after `write_timeout`
 
-The response waits for the pipeline. Past `write_timeout`, the connection closes with no status, even when the record was accepted. With `sending_queue` disabled and a backend that took 1.2s, the backend answered 200 and the client got an empty reply (observed). A slow upload does the same (observed). A sender that retries then sends a duplicate.
+The receiver [sends its response](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/webhookeventreceiver/receiver.go#L256-L261) only after the rest of the Collector pipeline accepts or rejects the record. Past `write_timeout`, the connection closes with no status, even when the record was accepted. With `sending_queue` disabled and a backend that took 1.2s, the backend answered 200 and the client got an empty reply (observed). A slow upload does the same (observed). A sender that retries then sends a duplicate (observed).
 
 - Keep the exporter's `sending_queue`: the same backend then gave 200 at once (observed). That 200 means queued, not delivered ([what the caller sees](../../references/exporterhelper.md#what-the-caller-sees)).
 - Or raise `write_timeout`, up to `10s`.

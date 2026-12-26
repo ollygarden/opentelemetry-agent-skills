@@ -16,7 +16,7 @@ Runs an HTTP server and turns each `POST` to `path` (default `/events`) into one
 
 Authentication is off by default. `hmac_signature` checks an HMAC-SHA256 of the body, and `required_header` compares one header. A rejected request gets 401, but the default Collector logs and `otelcol_receiver_refused_log_records` do not show it ([quirks.md](quirks.md)).
 
-The response waits for the pipeline. A request that takes longer than `write_timeout` (default 500ms) gets no response, even when its record was stored ([quirks.md](quirks.md)).
+The receiver sends its response only after the rest of the Collector pipeline accepts or rejects the record. A request that takes longer than `write_timeout` (default 500ms) gets no response, even when its record was stored ([quirks.md](quirks.md)).
 
 ## Main use-cases
 
