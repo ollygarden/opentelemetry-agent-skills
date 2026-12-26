@@ -2,7 +2,7 @@
 
 See [Verification harness](../../SKILL.md#verification-harness) for how to run this end-to-end.
 
-`telemetrygen` does not fit this receiver. With `--otlp-http-url-path /events` it can reach the port, but the record body is then binary OTLP (observed with v0.166.0), and it cannot sign a body. Use `curl` and `openssl`. This recipe ran on `otel/opentelemetry-collector-contrib:0.166.0`; commands are bash.
+`telemetrygen` does not fit this receiver. With `--otlp-http-url-path /events` it can reach the port, but the record body is then binary OTLP (observed with v0.167.0), and it cannot sign a body. Use `curl` and `openssl`. This recipe ran on `otel/opentelemetry-collector-contrib:0.167.0`; commands are bash.
 
 Config (`webhook.yaml`):
 
@@ -35,7 +35,7 @@ WEBHOOK_SECRET=dummy-secret-123
 docker run -d --name whcol -e WEBHOOK_SECRET=$WEBHOOK_SECRET \
   -p 127.0.0.1:8088:8088 -p 127.0.0.1:8089:8089 \
   -v "$PWD/webhook.yaml:/etc/otelcol-contrib/config.yaml" \
-  otel/opentelemetry-collector-contrib:0.166.0
+  otel/opentelemetry-collector-contrib:0.167.0
 for _ in $(seq 30); do curl -sf -o /dev/null localhost:8088/health_check && break; sleep 1; done
 ```
 

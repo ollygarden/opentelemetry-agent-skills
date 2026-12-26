@@ -7,7 +7,7 @@
 | Signals | logs (Beta) |
 | Distributions | contrib |
 | Go module | `github.com/open-telemetry/opentelemetry-collector-contrib/receiver/webhookeventreceiver` |
-| Upstream README | <https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/receiver/webhookeventreceiver> |
+| Upstream README | <https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.167.0/receiver/webhookeventreceiver> |
 | Rename | `webhookevent` → `webhook_event` in **v0.154.0**; alias kept (runtime warns `"webhookevent" alias is deprecated; use "webhook_event" instead`). |
 
 ## Description

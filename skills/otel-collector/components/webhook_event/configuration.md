@@ -1,6 +1,6 @@
 # `webhook_event` receiver: configuration
 
-Facts trace to contrib **v0.166.0** [`receiver/webhookeventreceiver`](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/receiver/webhookeventreceiver) and core **v0.166.0** [`config/confighttp`](https://github.com/open-telemetry/opentelemetry-collector/tree/v0.166.0/config/confighttp). Version notes come from the [contrib v0.166.0 changelog](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/CHANGELOG.md). "Observed" marks behavior seen on `otel/opentelemetry-collector-contrib:0.166.0`. Values hold for the named releases; check the current release before relying on them.
+Facts trace to contrib **v0.167.0** [`receiver/webhookeventreceiver`](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.167.0/receiver/webhookeventreceiver) and core **v0.167.0** [`config/confighttp`](https://github.com/open-telemetry/opentelemetry-collector/tree/v0.167.0/config/confighttp). Version notes come from the [contrib v0.167.0 changelog](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/CHANGELOG.md). "Observed" marks behavior seen on `otel/opentelemetry-collector-contrib:0.167.0`. Values hold for the named releases; check the current release before relying on them.
 
 ## Typical config
 
@@ -33,7 +33,7 @@ receivers:
 
 ### Inherited HTTP keys
 
-`tls`, `auth`, `cors`, `compression_algorithms`, `keepalive` and the other [`confighttp` server keys](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.166.0/config/confighttp/README.md#server-configuration) sit beside the keys above. Differences in this receiver:
+`tls`, `auth`, `cors`, `compression_algorithms`, `keepalive` and the other [`confighttp` server keys](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.167.0/config/confighttp/README.md#server-configuration) sit beside the keys above. Differences in this receiver:
 
 - `read_header_timeout` has no effect: the receiver replaces it with `read_timeout`.
 - `compression_algorithms` must contain `""` to accept uncompressed bodies (observed).
