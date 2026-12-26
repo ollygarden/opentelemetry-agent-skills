@@ -45,7 +45,7 @@ List `transform/source` after `transform/parse`, so that a payload key cannot ov
 
 ## Answer before `write_timeout`
 
-The response waits for the pipeline ([quirks](quirks.md#no-response-after-write_timeout)). Keep the exporter's `sending_queue` (on by default for `otlp_http`), or raise the limit:
+The receiver sends its response only after the rest of the Collector pipeline accepts or rejects the record ([quirks](quirks.md#no-response-after-write_timeout)). Keep the exporter's `sending_queue` (on by default for `otlp_http`), or raise the limit:
 
 ```yaml
 receivers:
