@@ -36,7 +36,7 @@ receivers:
 `tls`, `auth`, `cors`, `compression_algorithms`, `keepalive` and the other [`confighttp` server keys](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.167.0/config/confighttp/README.md#server-configuration) sit beside the keys above. Differences in this receiver:
 
 - `read_header_timeout` has no effect: the receiver replaces it with `read_timeout`.
-- `compression_algorithms` must contain `""` to accept uncompressed bodies (observed).
+- A non-empty `compression_algorithms` list must contain `""` to accept uncompressed bodies (observed).
 
 ## Authentication
 
@@ -73,3 +73,4 @@ Split rules and data loss: [quirks.md](quirks.md#split-traps).
 | 404, 405 | Unknown path; wrong method. |
 | 415 | `Content-Encoding: identity` (observed). |
 | 500 | The pipeline returned an error. The response body holds the error text. |
+| none | The connection closes with no status: `write_timeout` passed ([quirks](quirks.md#no-response-after-write_timeout)), or an unsupported name in `compression_algorithms` made the request panic ([errors](quirks.md#errors--fixes)). |
