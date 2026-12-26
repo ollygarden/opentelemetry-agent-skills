@@ -33,7 +33,7 @@ A client that disconnects first cancels the pipeline call. The record counted as
 
 ## HMAC limits
 
-- The signature must match the body **after** decompression. A signature of the gzip bytes gets 401 (observed).
+- The signature must match the body **after** decompression. The README says "raw request body", but `confighttp` [decompresses the body](https://github.com/open-telemetry/opentelemetry-collector/blob/config/confighttp/v1.73.0/config/confighttp/compression.go#L319-L334) before the [HMAC check](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/webhookeventreceiver/receiver.go#L199-L218) reads it. A signature of the gzip bytes gets 401 (observed).
 - The header must be the prefix plus a hex digest. An empty prefix fails validation; base64 digests do not decode.
 - Only the body is signed, so a replayed request is accepted (observed).
 
@@ -58,3 +58,4 @@ The scope attribute `source` holds the configured ID. The alias gave `webhookeve
 | 307 | Match the sender's URL to `path`: slash, letter case, no double slash. A sender that does not follow redirects loses the event. |
 | 415 `invalid encoding type` | The sender must omit `Content-Encoding: identity`. |
 | 400 `unsupported Content-Encoding` | Send an encoding that `confighttp` decodes: `gzip`, `zstd`, `zlib`, `snappy`, `deflate`, `lz4` or `x-snappy-framed`. If you set `compression_algorithms`, list it there with `""`. Do not list other names: they pass validation, but each such request panics and gets no response (observed with `br` and `x-gzip`). |
+| 401 `HMAC signature does not match payload` | Use the same secret on both sides. The sender must sign the body before it compresses it ([HMAC limits](#hmac-limits)). |
