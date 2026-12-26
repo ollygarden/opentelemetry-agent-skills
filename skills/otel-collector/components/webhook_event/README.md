@@ -27,7 +27,7 @@ Use when:
 Avoid when:
 - The source speaks OTLP — use the [`otlp`](../otlp/README.md) receiver.
 - You want traces from GitHub Actions or GitLab CI/CD —  use [`github`](../../../otel-cicd/references/github-receiver.md) or [`gitlab`](../../../otel-cicd/references/gitlab-receiver.md) (`otel-cicd` skill).
-- The sender signs anything other than the body with hex HMAC-SHA256 — `hmac_signature` cannot check it.
+- The sender signs more than the body, or its signature header is not a fixed prefix plus a hex HMAC-SHA256 digest — `hmac_signature` cannot check it.
 
 ## Related components
 
@@ -40,4 +40,4 @@ Avoid when:
 - [Configuration](configuration.md) — keys, defaults, validation, and the emitted log record.
 - [Verification](verification.md) — `curl` and `openssl` recipe, and why `telemetrygen` does not fit this receiver.
 - [Advanced use-cases](advanced.md) — one instance per sender, parsing the body, TLS and authentication.
-- [Known quirks](quirks.md) — silent rejections, lost responses, split traps, HMAC limits, the rename, and an errors → fixes table.
+- [Known quirks](quirks.md) — silent rejections, lost responses, secrets in telemetry, split traps, HMAC limits, the rename, and an errors → fixes table.
