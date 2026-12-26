@@ -73,8 +73,8 @@ Source: [README configuration](https://github.com/open-telemetry/opentelemetry-c
 [factory.go](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/receiver/webhookeventreceiver/factory.go).
 
 - `hmac_signature` (since [v0.157.0](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/CHANGELOG.md#L3292))
-  checks an HMAC-SHA256 hex digest of the raw body and rejects missing or invalid signatures with
-  401.
+  checks an HMAC-SHA256 hex digest of the body and rejects missing or invalid signatures with
+  401. For compressed bodies, see [`otel-collector` HMAC limits](../../otel-collector/components/webhook_event/quirks.md#hmac-limits).
 - `required_header` (`key`, `value`) requires an exact header value. GitLab sends its secret token
   in `X-Gitlab-Token`, so `{key: X-Gitlab-Token, value: ${env:GITLAB_WEBHOOK_TOKEN}}` authenticates
   GitLab deliveries. From [v0.166.0](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/CHANGELOG.md#L93)
