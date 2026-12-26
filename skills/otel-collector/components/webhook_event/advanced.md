@@ -43,19 +43,6 @@ processors:
 
 List `transform/source` after `transform/parse`, so that a payload key cannot overwrite the source. Numbers become doubles. Bodies that are not JSON objects pass through, and broken JSON logs `failed to execute statement` (observed). Language: `otel-ottl` skill.
 
-## Answer before `write_timeout`
-
-The receiver sends its response only after the rest of the Collector pipeline accepts or rejects the record ([quirks](quirks.md#no-response-after-write_timeout)). Keep the exporter's `sending_queue` (on by default for `otlp_http`), or raise the limit:
-
-```yaml
-receivers:
-  webhook_event:
-    endpoint: 0.0.0.0:8088
-    write_timeout: 5s
-```
-
-With a backend that took 1.2s, each gave 200 (observed). A queue is lost on a crash unless it has [`storage`](../file_storage/advanced.md#persistent-exporter-queue-survives-restart).
-
 ## TLS and an authenticator extension
 
 ```yaml
