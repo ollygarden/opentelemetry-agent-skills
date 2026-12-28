@@ -27,7 +27,7 @@ jobs:
 
       - name: Install Lychee
         env:
-          LYCHEE_VERSION: lychee-v0.24.2
+          LYCHEE_VERSION: lychee-v0.25.0
         run: |
           set -euo pipefail
 
