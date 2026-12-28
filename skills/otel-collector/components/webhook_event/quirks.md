@@ -4,7 +4,7 @@ Release basis: [configuration.md](configuration.md).
 
 ## Silent rejections
 
-Rejected requests are logged only at `debug` level, with `http_status_code` (observed). `otelcol_receiver_refused_log_records` counts only records parsed before the failure, so it stayed 0 for 401, for an empty body, and for a body over the default limit (observed). To find rejections, read the sender's delivery log or set `service.telemetry.logs.level: debug`.
+The receiver logs the rejections of its own checks (`required_header`, `hmac_signature`, the body checks) only at `debug` level, with `http_status_code` (observed). Rejections before its handler leave no log line, even at `debug` (observed). These are an `auth` 401, a `Content-Encoding` that is not enabled or does not decode, and a 307, 404 or 405 from the router. `otelcol_receiver_refused_log_records` counts only records parsed before the failure, so it stayed 0 for 401, for an empty body, and for a body over the default limit (observed). To find rejections, read the sender's delivery log. `service.telemetry.logs.level: debug` shows only the receiver's own checks.
 
 ## No response after `write_timeout`
 
