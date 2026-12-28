@@ -72,5 +72,5 @@ Split rules and data loss: [quirks.md](quirks.md#split-traps).
 | 401 | Failed `required_header`, `hmac_signature` or `auth`. |
 | 404, 405 | Unknown path; wrong method. |
 | 415 | `Content-Encoding: identity` (observed). |
-| 500 | The pipeline returned an error. The response body holds the error text. |
+| 500 | The pipeline returned an error. The body holds the error text, which can show the exporter's endpoint URL to the sender (observed with `otlp_http`, `sending_queue` and `retry_on_failure` disabled). With the default queue, a failed export is not returned ([what the caller sees](../../references/exporterhelper.md#what-the-caller-sees)). |
 | none | The connection closes with no status: `write_timeout` passed ([quirks](quirks.md#no-response-after-write_timeout)), or an unsupported name in `compression_algorithms` made the request panic ([errors](quirks.md#errors--fixes)). |
