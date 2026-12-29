@@ -23,14 +23,14 @@ Each component is a directory under `components/<type>/`. The `File` column poin
 
 Coverage is intentionally selective. If a component is not indexed here, fall back to the upstream component README for the user's Collector version.
 
-Stability cells come from core `v0.165.0` and contrib `v0.165.1`; [references/release-sources.md](references/release-sources.md) names the release and changelog behind each version note. Values hold for the named releases; check the current release before relying on them.
+Stability cells come from core `v0.165.0` and contrib `v0.165.1`; [references/release-sources.md](references/release-sources.md) names the release and changelog behind the stability cells and the v0.164.0 to v0.167.0 notes. Values hold for the named releases; check the current release before relying on them.
 
 Rename and "since" versions name the first tag whose `metadata.yaml` carries the change.
 
 | Type | File | Kind | Signals | Stability | Summary |
 |------|------|------|---------|-----------|---------|
 | `log_dedup` | `components/log_dedup/README.md` | processor | logs | Alpha | Deduplicates identical log records over a time window into one record with a count. Renamed from `logdedup` in v0.151.0. |
-| `interval` | `components/interval/README.md` | processor | metrics | Alpha | Buffers metrics and emits one point per series per interval. |
+| `interval` | `components/interval/README.md` | processor | metrics | Alpha | Buffers metrics and emits one point per series per interval; non-monotonic sums pass through unchanged. |
 | `tail_sampling` | `components/tail_sampling/README.md` | processor | traces | Beta | Buffers whole traces and keeps or drops each one by policy after a wait window. |
 | `drain` | `components/drain/README.md` | processor | logs | Alpha | Clusters log bodies and annotates each record with a template. |
 | `redaction` | `components/redaction/README.md` | processor | traces, logs, metrics | Beta (traces), Alpha (logs/metrics) | Masks or removes sensitive attribute keys and values by allow/block list. |
